@@ -1510,7 +1510,7 @@ function stop(){tok++;try{player.pause();tts?.stop();speechSynthesis.cancel()}ca
 const clip=t=>{if(!/\s/.test(t))t=t.toLowerCase();let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}return((b>>>0&0x1fffff)*4294967296+(a>>>0)).toString(16)+".mp3"};
 const player=new Audio();player.preload="auto";
 // the four voices: each has its own folder of balanced recordings; "" also has slow ones
-const VOICES=[["","American woman","امرأة، أمريكي"]];
+const VOICES=[["","American woman","امرأة، أمريكي"],["m","American man","رجل، أمريكي"],["bf","British woman","امرأة، بريطاني"],["bm","British man","رجل، بريطاني"]];
 const voice=()=>S.set.voice?.v||"";
 async function record(text,rate){const mine=tok,v=voice(),f=clip(text),dir=v&&v+"/",tries=rate<.9?[[dir+"slow/"+f,1],["slow/"+f,1],[dir+f,.8]]:[[dir+f,1],[f,1]];
  for(const[p,x]of tries)try{return await load("audio/"+p,x)}catch(e){if(mine!==tok||e==="slow")throw e}throw"none"}

@@ -69,6 +69,8 @@ body.ink{--bg:#07272d;--ink:#fff;--soft:#a5c3c5;--line:#1f4850;--pale:#11383f;--
 #pop{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto;background:var(--teal);color:#fff;border-radius:14px;padding:12px 14px;z-index:3;box-shadow:0 6px 24px #0005}#pop .ar{display:block}#pop button{border-color:#ffffff66}#pop .sp,#pop .slow{background:#ffffff22;color:#fff}
 details{border-bottom:1px solid var(--line)}summary{padding:14px 0;cursor:pointer;font-weight:600}details .line:last-child{border:0}
 section{margin-bottom:32px}#note{font-size:14px;color:var(--soft)}
+.use{display:block;font-size:12px;font-weight:400;opacity:.72;line-height:1.5}
+.dl{display:flex;gap:18px;margin:4px 0 0}.dl a{display:inline-flex;align-items:center;min-height:44px;color:var(--teal,#005f69);text-decoration:underline;font-size:15px}
 </style></head><body>
 <main id="app"><div class="in"><h1>STEP study steps</h1><p>Loading your plan…</p></div></main>
 <div id="pop" role="status" hidden></div>
@@ -92,7 +94,7 @@ quiet|with little noise|The library is a quiet place.|هادئ
 receive|to get something that was sent|I received an email from the college.|يستلم
 share|to use or give part of something with others|We share a flat near the university.|يشارك
 spend|to use money or time|He spends two hours a day on his phone.|ينفق / يقضي
-tidy|clean and in good order|Her room is always tidy.|مرتب
+appreciate|to be thankful for something|I really appreciate your help.|يقدّر ويشكر
 useful|helpful for doing something|This map is very useful.|مفيد
 wait|to stay until something happens|Please wait here for the doctor.|ينتظر
 weekly|happening every week|We have a weekly meeting on Monday.|أسبوعي
@@ -145,10 +147,10 @@ disease|an illness of people, animals or plants|The disease spread quickly.|مر
 effort|the energy you use to do something|Learning a language takes effort.|جهد
 encourage|to give someone hope and support|My parents encouraged me to continue.|يشجع
 exercise|physical activity to stay strong|Regular exercise helps you sleep.|تمرين
-generous|happy to give money, help or time|He is generous with his time.|كريم
+capable|able to do something well|She is a very capable nurse.|كفء
 honest|telling the truth|Be honest about your mistakes.|صادق
 injury|damage to the body|He could not play because of a knee injury.|إصابة
-lonely|sad because you are alone|She felt lonely in the new city.|وحيد
+conflict|a serious disagreement|The conflict between the two families is over.|نزاع
 mental|connected with the mind|Rest is good for your mental health.|عقلي / نفسي
 mood|the way you feel at a particular time|Music can change your mood.|مزاج
 nervous|worried or a little afraid|I was nervous before the test.|متوتر
@@ -192,7 +194,7 @@ replace|to put something new in the place of another|We replaced the old compute
 require|to need something or make it necessary|The job requires good English.|يتطلب
 retire|to stop working because of age|My father retired at sixty.|يتقاعد
 reward|something good you get for good work|The team got a reward for its success.|مكافأة
-shortage|when there is not enough of something|There is a shortage of water.|نقص
+revenue|money that a company or government receives|The company's revenue doubled this year.|إيرادات
 supply|an amount that is ready to use|The hospital has a good supply of medicine.|إمداد
 task|a piece of work to do|This task takes ten minutes.|مهمة
 waste|to use too much or use badly|Don't waste your time.|يهدر
@@ -206,13 +208,13 @@ crop|a plant that farmers grow for food|Wheat is an important crop.|محصول
 damage|to harm or break something|The flood damaged many homes.|يُتلف
 desert|a large, dry area with few plants|Few plants grow in the desert.|صحراء
 discover|to find something for the first time|Scientists discovered a new planet.|يكتشف
-drought|a long time without rain|The drought killed the plants.|جفاف
+collapse|to fall down suddenly|The old bridge collapsed after the flood.|ينهار
 energy|power that makes things work|Solar energy comes from the sun.|طاقة
 environment|the natural world around us|We must protect the environment.|البيئة
-estimate|to guess a number using facts|Experts estimate that 200 birds live here.|يقدّر
+estimate|to guess a number using facts|Experts estimate that 200 birds live here.|يقدّر رقمًا
 evidence|facts that show something is true|There is evidence that sleep helps memory.|دليل
 experiment|a scientific test|The students did an experiment with salt.|تجربة علمية
-extinct|no longer living on Earth|Dinosaurs are extinct.|منقرض
+enormous|very, very big|The whale is an enormous animal.|هائل
 fuel|something you burn to get power|Petrol is a common fuel.|وقود
 harvest|the time when crops are collected|Farmers work hard during the harvest.|حصاد
 measure|to find the size or amount of something|This tool measures temperature.|يقيس
@@ -238,7 +240,7 @@ convince|to make someone believe something|She convinced me to apply.|يُقنع
 crime|an action that is against the law|Crime has fallen in this city.|جريمة
 culture|the ideas, art and way of life of a group|I love learning about Japanese culture.|ثقافة
 debate|a formal discussion with different opinions|There was a debate about school uniforms.|مناظرة / نقاش
-decline|to become less or lower|Newspaper sales have declined.|ينخفض
+decline|to become less or lower|Newspaper sales have declined.|يتراجع
 equal|the same in size, amount or rights|Everyone should have equal rights.|متساوٍ
 expand|to become bigger|The city is expanding quickly.|يتوسع
 force|to make someone do something they do not want|Nobody forced him to leave.|يُجبر
@@ -247,9 +249,9 @@ government|the group of people who control a country|The government opened new h
 influence|the power to change people or things|Friends have a strong influence on us.|تأثير
 issue|an important subject or problem|Housing is a serious issue.|قضية
 majority|more than half of a group|The majority of students passed.|أغلبية
-method of transport|a way to travel, such as a bus or train|The metro is a cheap method of transport.|وسيلة نقل
+device|a small machine made for one job|This device measures your heart rate.|جهاز
 poverty|the state of being very poor|The charity fights poverty.|فقر
-privacy|the right to keep your life secret from others|Websites must protect our privacy.|خصوصية
+version|one form of something that changes over time|Download the new version of the app.|إصدار
 publish|to print or put online for people to read|Her first book was published in 2020.|ينشر
 reliable|able to be trusted|Is this website a reliable source?|موثوق
 society|people in general, living together with shared rules|Education is good for society.|المجتمع
@@ -270,7 +272,7 @@ demonstrate|to show something clearly|The study demonstrates the value of sleep.
 despite|without being stopped by something|Despite the rain, we went out.|على الرغم من
 essential|completely necessary|Water is essential for life.|أساسي
 factor|one of the things that cause a result|Cost was the main factor.|عامل
-function|the purpose of something|The function of the heart is to move blood.|وظيفة
+function|the purpose of something|The function of the heart is to move blood.|وظيفة (دور الشيء)
 identify|to recognise and name something|Can you identify the main idea?|يحدد
 imply|to suggest something without saying it directly|His words imply that he is unhappy.|يُلمّح
 indicate|to show or point to something|The figures indicate a small rise.|يشير
@@ -287,7 +289,7 @@ source|where something comes from|Name the source of your information.|مصدر
 theory|an idea that tries to explain something|Einstein's theory changed physics.|نظرية
 vary|to be different in different cases|Prices vary from shop to shop.|يختلف / يتفاوت
 abandon|to leave and not come back to something|They abandoned the old village.|يهجر
-abundant|existing in very large amounts|Fish are abundant in this lake.|وفير
+adequate|enough for what you need|Adequate sleep is important for learning.|كافٍ ومناسب
 acquire|to gain a skill or thing over time|Children acquire language naturally.|يكتسب
 advocate|to publicly support an idea|Doctors advocate daily walking.|يؤيد
 ambiguous|having more than one possible meaning|The question was ambiguous.|غامض
@@ -296,7 +298,7 @@ comprehensive|including everything or nearly everything|This is a comprehensive 
 considerable|quite large in amount|She spent a considerable amount of time on it.|كبير (قدر)
 controversial|causing a lot of disagreement|The new law is controversial.|مثير للجدل
 crucial|extremely important for success|Practice is crucial for a good score.|حاسم
-diminish|to slowly become smaller or weaker|The pain diminished after an hour.|يتضاءل
+reject|to say no to an idea or a plan|The manager rejected the plan.|يرفض
 diverse|including many different types|The city has a diverse population.|متنوع
 emerge|to appear or become known|New problems emerged last year.|يظهر
 enhance|to make something good even better|Music can enhance a film.|يعزز
@@ -308,16 +310,16 @@ inevitable|certain to happen|Mistakes are inevitable when you learn.|حتمي
 initial|at the beginning|My initial idea was wrong.|مبدئي
 neglect|to not give enough care or attention|Don't neglect your listening practice.|يُهمل
 nevertheless|but in spite of that|It was hard. Nevertheless, we finished.|ومع ذلك
-obstacle|something that makes progress difficult|Fear is an obstacle to speaking.|عائق
+challenge|a hard task that tests your ability|Learning a language is a challenge.|تحدٍّ
 persist|to continue even when it is difficult|If you persist, you will see results.|يثابر
 precise|exact, with careful detail|Give me the precise time.|دقيق جدًا / محدد
 reluctant|not wanting to do something|He was reluctant to answer.|متردد
 reveal|to show something that was hidden|The study revealed a surprising fact.|يكشف
 subsequently|later, after something else|He moved to Jeddah and subsequently married.|لاحقًا
 sufficient|as much as is needed (formal)|There is sufficient evidence.|كافٍ (رسمي)
-vulnerable|easy to hurt or damage|Old people are vulnerable to the heat.|ضعيف / معرّض للخطر`.split("\n").map(l=>{const[w,m,e,a]=l.split("|");return{w,m,e,a}});
+temporary|lasting for only a short time|This is only a temporary job.|مؤقت`.split("\n").map(l=>{const[w,m,e,a]=l.split("|");return{w,m,e,a}});
 // Academic words for B2 and STEP, five per lesson: word|meaning|Arabic|sentence|Arabic sentence. The five sentences of a lesson make one short story.
-const MORE=`job|the work you do for money|وظيفة|Omar has a new job in a hospital.|لدى عمر وظيفة جديدة في مستشفى.
+const MORE=`job|the work you do for money|وظيفة (عمل)|Omar has a new job in a hospital.|لدى عمر وظيفة جديدة في مستشفى.
 area|a part of a town or country|منطقة|He lives in a quiet area near the sea.|يسكن في منطقة هادئة قرب البحر.
 normal|usual, not strange|عادي|On a normal day, he starts work at seven.|في اليوم العادي يبدأ العمل في السابعة.
 team|a group of people who work together|فريق|He works with a friendly team.|يعمل مع فريق ودود.
@@ -328,7 +330,7 @@ schedule|a plan of times for doing things|جدول|Her schedule is on the kitche
 item|one thing in a list|بند، عنصر|She checks one item every evening.|تنهي بندًا واحدًا كل مساء.
 positive|happy and full of hope|إيجابي|She is feeling positive about her plan.|تشعر بالإيجابية تجاه خطتها.
 purchase|to buy something|يشتري|My father purchased a car in 1998.|اشترى والدي سيارة عام 1998.
-previous|coming before this one|سابق|The previous owner was a teacher.|كان المالك السابق معلمًا.
+previous|coming before this one|السابق مباشرة|The previous owner was a teacher.|كان المالك السابق معلمًا.
 couple|two, or a small number|اثنان، بضعة|After a couple of weeks, it stopped.|بعد أسبوعين توقفت.
 assist|to help|يساعد|A kind man assisted us on the road.|ساعدنا رجل لطيف على الطريق.
 final|last|أخير|That was our final trip in that car.|كانت تلك رحلتنا الأخيرة بتلك السيارة.
@@ -391,10 +393,10 @@ injure|to hurt a person's body|يصيب|Ali was injured while he was cycling.|أ
 vehicle|a car, bus or truck|مركبة|A vehicle was moving very fast.|كانت مركبة تسير بسرعة كبيرة.
 react|to act because something has happened|يتفاعل، يستجيب|He was listening to music and reacted late.|كان يستمع إلى الموسيقى فتأخرت استجابته.
 medical|connected with doctors and illness|طبي|A medical student was passing by.|كانت طالبة طب تمر من هناك.
-aid|help for a person who is hurt or in need|مساعدة|She gave him first aid.|قدمت له الإسعافات الأولية.
+aid|help for a person who is hurt or in need|إسعاف، معونة|She gave him first aid.|قدمت له الإسعافات الأولية.
 consult|to ask an expert for advice|يستشير|I was waiting to consult a doctor.|كنت أنتظر لأستشير طبيبًا.
 sample|a small amount used for testing|عينة|A nurse was taking blood samples.|كانت ممرضة تأخذ عينات دم.
-detect|to notice something that is hard to see|يكتشف|The test can detect many problems.|يستطيع الفحص أن يكتشف مشكلات كثيرة.
+detect|to notice something that is hard to see|يكشف عن|The test can detect many problems.|يستطيع الفحص أن يكتشف مشكلات كثيرة.
 negative|showing that something is not there|سلبي|My result was negative.|كانت نتيجتي سلبية.
 relief|a good feeling when a worry ends|ارتياح|I felt great relief as I was leaving.|شعرت بارتياح كبير وأنا أغادر.
 technology|machines and methods made with science|تقنية|Technology will change our hospitals.|ستغير التقنية مستشفياتنا.
@@ -404,7 +406,7 @@ procedure|a way of doing something, such as a medical operation|إجراء|Many 
 individual|one person|فرد|Each individual will get better care.|سيحصل كل فرد على رعاية أفضل.
 strategy|a plan for reaching a goal|استراتيجية|I need a new strategy for my health.|أحتاج إلى استراتيجية جديدة لصحتي.
 commit|to promise to do something|يلتزم|I am going to commit to it for sixty days.|سألتزم بها ستين يومًا.
-nutrition|the food your body needs|تغذية|Good nutrition will be the first step.|ستكون التغذية الجيدة الخطوة الأولى.
+obvious|easy to see or understand|بديهي، واضح|The first step is obvious: better food.|الخطوة الأولى واضحة: طعام أفضل.
 adjust|to change something a little|يعدّل|I will adjust the plan if it is too hard.|سأعدل الخطة إذا كانت صعبة جدًا.
 eventually|after some time|في النهاية|Eventually, it will become a habit.|في النهاية ستصبح عادة.
 document|a paper or file with information|مستند|You must save every document.|يجب أن تحفظ كل مستند.
@@ -413,7 +415,7 @@ permit|to allow|يسمح|Phones are permitted, but they must be silent.|يُسم
 assistance|help that you give to someone|مساعدة|If you need assistance, you can ask me.|إذا احتجت إلى مساعدة يمكنك أن تسألني.
 ensure|to make sure|يضمن|These rules ensure that work is easy.|تضمن هذه القواعد أن يكون العمل سهلًا.
 professional|with the skills and behaviour of a good worker|مهني|You should look professional at an interview.|ينبغي أن تبدو مهنيًا في المقابلة.
-prior|earlier, before|سابق|They may ask about your prior work.|قد يسألونك عن عملك السابق.
+prior|earlier, before|مسبق|They may ask about your prior work.|قد يسألونك عن عملك السابق.
 specific|exact and clear|محدد|You should give specific examples.|ينبغي أن تعطي أمثلة محددة.
 emphasis|special importance given to something|تركيز، تشديد|Put the emphasis on what you can do.|اجعل التركيز على ما تستطيع فعله.
 impress|to make someone admire you|يثير الإعجاب|A good question can impress them too.|السؤال الجيد قد يثير إعجابهم أيضًا.
@@ -440,9 +442,9 @@ fund|money for a special purpose|صندوق مالي|A fund for training has bee
 global|of the whole world|عالمي|If global temperatures rise, ice will melt.|إذا ارتفعت الحرارة العالمية فسيذوب الجليد.
 layer|a sheet of something on top of another|طبقة|The ice has many old layers.|للجليد طبقات قديمة كثيرة.
 release|to let something go|يطلق|If it melts, it will release a lot of water.|إذا ذاب فسيطلق كمية كبيرة من الماء.
-coastal|near the sea|ساحلي|Many coastal towns would disappear.|ستختفي بلدات ساحلية كثيرة.
+cycle|events that happen again and again in the same order|دورة|If the cycle continues, towns near the sea will disappear.|إذا استمرت الدورة فستختفي البلدات القريبة من البحر.
 stable|not changing or moving|مستقر|We would be safer if the climate were stable.|سنكون أكثر أمانًا لو كان المناخ مستقرًا.
-transform|to change completely|يحوّل|Small habits can transform a city.|يمكن لعادات صغيرة أن تحوّل مدينة.
+transform|to change completely|يغيّر كليًا|Small habits can transform a city.|يمكن لعادات صغيرة أن تحوّل مدينة.
 decrease|to become less|ينخفض|If we walked more, pollution would decrease.|لو مشينا أكثر لانخفض التلوث.
 alternative|another thing you can choose|بديل|If buses were free, they would be a good alternative.|لو كانت الحافلات مجانية لكانت بديلًا جيدًا.
 sustain|to keep something going|يحافظ على استمرار|We must sustain these changes.|يجب أن نحافظ على استمرار هذه التغييرات.
@@ -457,7 +459,7 @@ unique|not like any other|فريد|The birds that live there are unique.|الط�
 evolve|to change slowly over a long time|يتطور|They evolved in a place where there were no cats.|تطورت في مكان لم تكن فيه قطط.
 invade|to enter a place and take it|يغزو|Then rats, which came on ships, invaded.|ثم غزتها الجرذان التي جاءت على السفن.
 ultimately|in the end|في نهاية المطاف|Ultimately, people who cared saved the birds.|في نهاية المطاف أنقذ الطيور أناس اهتموا بها.
-material|what something is made from|مادة|The material is taken from trees.|تؤخذ المادة من الأشجار.
+material|what something is made from|مادة خام|The material is taken from trees.|تؤخذ المادة من الأشجار.
 chemical|a substance used in or made by science|مادة كيميائية|Chemicals are added to the wood.|تضاف مواد كيميائية إلى الخشب.
 convert|to change into another form|يحوّل|The wood is converted into a wet paste.|يُحوَّل الخشب إلى عجينة رطبة.
 external|on the outside|خارجي|The external layer is pressed until it is dry.|تُضغط الطبقة الخارجية حتى تجف.
@@ -470,13 +472,13 @@ phenomenon|something that happens and can be studied|ظاهرة|Last year a stra
 media|newspapers, television and the internet|وسائل الإعلام|The media had already shared the story.|كانت وسائل الإعلام قد نشرت القصة بالفعل.
 comment|to say what you think|يعلّق|Thousands of people had commented on it.|كان آلاف الناس قد علقوا عليها.
 editor|a person who checks what is published|محرر|Then an editor found a mistake.|ثم وجد محرر خطأً.
-verify|to check that something is true|يتحقق من|Nobody had verified the photo.|لم يكن أحد قد تحقق من الصورة.
-retract|to say that something you said is not true|يتراجع عن|By evening, they had retracted it.|بحلول المساء كانوا قد تراجعوا عنها.
+confirm|to say or show that something is true|يؤكد|Nobody had confirmed that the photo was real.|لم يكن أحد قد أكد أن الصورة حقيقية.
+revise|to change something in order to correct it|ينقّح|By evening, they had revised the story.|بحلول المساء كانوا قد نقحوا القصة.
 migrate|to move to another place to live|يهاجر|Many families had migrated to the city.|كانت عائلات كثيرة قد هاجرت إلى المدينة.
 decade|ten years|عقد (عشر سنوات)|The school had been empty for a decade.|كانت المدرسة خالية منذ عقد.
 restore|to make something good again|يرمّم، يستعيد|After they had raised money, they restored it.|بعد أن جمعوا المال رمموها.
 symbol|a thing that represents an idea|رمز|It had become a symbol of hope.|كانت قد أصبحت رمزًا للأمل.
-heritage|the history and culture of a group|تراث|They had almost lost their heritage.|كادوا يفقدون تراثهم.
+foundation|the base that something is built on|أساس|Its old foundation had never been damaged.|لم يكن أساسها القديم قد تضرر قط.
 minister|an important person in a government|وزير|The minister said that prices would fall.|قال الوزير إن الأسعار ستنخفض.
 reform|a change that makes a system better|إصلاح|He told us that the reform was necessary.|أخبرنا أن الإصلاح ضروري.
 statistic|a number that gives information|إحصائية|A journalist asked where the statistics were from.|سأل صحفي عن مصدر الإحصاءات.
@@ -485,7 +487,7 @@ deny|to say that something is not true|ينفي|He denied that he had made a mis
 authority|a group with the power to decide|سلطة، جهة رسمية|The local authority asked what people wanted.|سألت السلطة المحلية الناس عما يريدون.
 resident|a person who lives in a place|ساكن|One resident said the road was too noisy.|قال أحد السكان إن الطريق صاخب جدًا.
 object|to say that you do not agree|يعترض|Shop owners objected to the plan.|اعترض أصحاب المتاجر على الخطة.
-propose|to suggest a plan|يقترح|A teacher proposed that they plant trees.|اقترح معلم أن يزرعوا أشجارًا.
+propose|to suggest a plan|يتقدّم باقتراح|A teacher proposed that they plant trees.|اقترح معلم أن يزرعوا أشجارًا.
 compromise|an agreement in which each side gives up something|حل وسط|Everyone agreed that it was a fair compromise.|اتفق الجميع على أنه حل وسط عادل.
 network|a group of connected people or things|شبكة|Social networks are useful; however, they take time.|الشبكات الاجتماعية مفيدة، لكنها تستهلك الوقت.
 trend|a general change or a new fashion|اتجاه سائد|Trends change quickly because news travels fast.|تتغير الاتجاهات بسرعة لأن الأخبار تنتقل سريعًا.
@@ -520,26 +522,26 @@ feedback|comments about how well you did|ملاحظات، تقييم|The feedbac
 survey|a set of questions for many people|استبيان|Do you know how a survey works?|هل تعرف كيف يعمل الاستبيان؟
 category|a group of similar things|فئة|First, decide which categories you need.|أولًا، قرر أي الفئات تحتاج إليها.
 neutral|not supporting any side|محايد|Is each question neutral and short?|هل كل سؤال محايد وقصير؟
-equate|to think that two things are the same|يساوي بين|Do not equate one answer with the truth.|لا تساوِ بين إجابة واحدة والحقيقة.
+range|a group of different things of the same kind|نطاق، تشكيلة|Do you have answers from a wide range of people?|هل لديك إجابات من تشكيلة واسعة من الناس؟
 proportion|a part of a whole|نسبة|What proportion of people agreed?|ما نسبة الأشخاص الذين وافقوا؟
 capacity|the amount something can hold|سعة، قدرة|Have you ever wondered what our capacity is?|هل تساءلت يومًا ما مقدار قدرتنا؟
 retain|to keep|يحتفظ بـ|How long do we retain new words?|كم من الوقت نحتفظ بالكلمات الجديدة؟
 interval|the time between two events|فترة فاصلة|Studies show that intervals help us.|تظهر الدراسات أن الفترات الفاصلة تساعدنا.
 reinforce|to make stronger|يعزّز|Each review reinforces the memory, doesn't it?|كل مراجعة تعزز الذاكرة، أليس كذلك؟
-crucially|in a very important way|على نحو بالغ الأهمية|Crucially, sleep helps us to remember.|والأهم أن النوم يساعدنا على التذكر.
+furthermore|also, used to add another point|علاوة على ذلك|Furthermore, sleep helps us to remember.|وعلاوة على ذلك يساعدنا النوم على التذكر.
 underestimate|to think something is easier or smaller than it is|يستهين بـ|I wish I had not underestimated the exam.|ليتني لم أستهن بالاختبار.
 allocate|to give time or money to something|يخصص|If I had allocated more time, I would have passed.|لو خصصت وقتًا أكثر لنجحت.
 priority|the most important thing|أولوية|Reading should have been my priority.|كان ينبغي أن تكون القراءة أولويتي.
 overcome|to succeed in dealing with a problem|يتغلب على|Now I know how to overcome my fear.|الآن أعرف كيف أتغلب على خوفي.
 motivate|to make someone want to do something|يحفّز|If only this story could motivate you!|ليت هذه القصة تحفزك!
-contaminate|to make something dirty or dangerous|يلوّث|A small plate had been contaminated.|كان طبق صغير قد تلوث.
-overlook|to not notice something|يغفل عن|Fleming could have overlooked it.|كان يمكن لفلمنغ أن يغفل عنه.
+encounter|to meet or find something you did not expect|يصادف|In 1928, Fleming encountered something new on a plate.|في عام 1928 صادف فلمنغ شيئًا جديدًا على طبق.
+trace|a very small amount that is left|أثر|He could have washed away every trace of it.|كان يمكنه أن يغسل كل أثر منه.
 substance|a solid, liquid or gas|مادة|Instead, he studied the strange substance.|لكنه درس المادة الغريبة.
-coincide|to happen at the same time|يتزامن|If luck and skill had not coincided, we would have lost it.|لو لم يتزامن الحظ والمهارة لفقدناه.
+circumstance|a fact or condition that affects what happens|ظرف|In other circumstances, we would have lost it.|في ظروف أخرى لكنا فقدناه.
 revolution|a great change|ثورة|It started a revolution in medicine.|لقد بدأ ثورة في الطب.
 integrity|being honest and having strong principles|نزاهة|A leader needs courage, patience and integrity.|يحتاج القائد إلى الشجاعة والصبر والنزاهة.
-delegate|to give part of your work to others|يفوّض|She plans, delegates and listens.|تخطط وتفوض وتستمع.
-transparent|open and honest, easy to see through|شفاف|Her decisions are fast, fair and transparent.|قراراتها سريعة وعادلة وشفافة.
+evaluate|to judge how good something is|يقيّم|She plans, evaluates and listens.|تخطط وتقيّم وتستمع.
+mature|behaving like a sensible adult|ناضج|Her decisions are fast, fair and mature.|قراراتها سريعة وعادلة وناضجة.
 resolve|to find an answer to a problem|يحل|She would rather resolve a problem than hide it.|تفضل أن تحل المشكلة على أن تخفيها.
 inspire|to give someone the wish to do something|يُلهم|She not only leads people but also inspires them.|هي لا تقود الناس فحسب بل تلهمهم أيضًا.
 infrastructure|roads, water, power and other basic systems|بنية تحتية|Good infrastructure is safe, clean and cheap.|البنية التحتية الجيدة آمنة ونظيفة ورخيصة.
@@ -547,20 +549,22 @@ implement|to start using a plan|ينفّذ|It is easier to plan a change than to
 constraint|something that limits you|قيد|The main constraints are money, space and time.|القيود الرئيسية هي المال والمساحة والوقت.
 incentive|something that makes you want to act|حافز|Drivers need both an incentive and a choice.|يحتاج السائقون إلى حافز وخيار معًا.
 facilitate|to make something easier|يسهّل|Trains facilitate work, travel and study.|تسهل القطارات العمل والسفر والدراسة.
-seldom|not often|نادرًا|Seldom do we see such a brave student.|نادرًا ما نرى طالبًا بهذه الشجاعة.
+devote|to give your time to something|يكرّس|Never had Salem devoted so much time to study.|لم يكرّس سالم قط هذا القدر من الوقت للدراسة.
 undertake|to start a big piece of work|يتولى، يشرع في|At seventy, he decided to undertake a degree.|في السبعين قرر أن يشرع في دراسة جامعية.
-persevere|to keep trying|يثابر|It was hard, but he persevered.|كان الأمر صعبًا لكنه ثابر.
+intense|very strong, needing a lot of effort|مكثّف|The work was intense, but he continued.|كان العمل مكثفًا لكنه واصل.
 accomplish|to finish something successfully|ينجز|What he accomplished was remarkable.|ما أنجزه كان لافتًا.
 whereas|but, when comparing two things|في حين أن|He passed, whereas many young people gave up.|لقد نجح، في حين استسلم كثير من الشباب.
-thorough|careful and complete|شامل، دقيق|Such thorough work always helps.|مثل هذا العمل الدقيق يساعد دائمًا.
+constant|happening all the time|مستمر|Such constant work always helps.|مثل هذا العمل المستمر يساعد دائمًا.
 simultaneously|at the same time|في الوقت نفسه|Do not try to do two things simultaneously.|لا تحاول فعل شيئين في الوقت نفسه.
 eliminate|to remove completely|يستبعد|First, eliminate the wrong answers.|أولًا، استبعد الإجابات الخاطئة.
 hence|for this reason|ومن ثمّ|You have practised; hence, you are ready.|لقد تدربت، ومن ثم فأنت مستعد.
-attain|to reach a goal after hard work|يبلغ، يحرز|Only by trying can you attain your dream.|بالمحاولة وحدها يمكنك أن تبلغ حلمك.`.split("\n").map(l=>l.split("|"));
+potential|the ability to develop and succeed|إمكانات|Only by trying can you reach your full potential.|بالمحاولة وحدها يمكنك أن تصل إلى كامل إمكاناتك.`.split("\n").map(l=>l.split("|"));
 const STORIES=[["A new job", "وظيفة جديدة"], ["A small goal", "هدف صغير"], ["The old car", "السيارة القديمة"], ["The cooking class", "درس الطبخ"], ["A new building", "مبنى جديد"], ["The missing key", "المفتاح المفقود"], ["The first essay", "المقال الأول"], ["Money for study", "المال للدراسة"], ["In the library", "في المكتبة"], ["A visit to a city", "زيارة مدينة"], ["Two schools", "مدرستان"], ["Online or in class?", "عن بعد أم في الفصل؟"], ["Better sleep", "نوم أفضل"], ["A healthy city", "مدينة صحية"], ["The accident", "الحادث"], ["At the clinic", "في العيادة"], ["The hospital of the future", "مستشفى المستقبل"], ["A new plan", "خطة جديدة"], ["The office rules", "قواعد المكتب"], ["The interview", "المقابلة"], ["Starting a business", "بدء مشروع تجاري"], ["A long contract", "عقد طويل"], ["The company grows", "الشركة تنمو"], ["Equal pay", "أجر متساوٍ"], ["If the ice melts", "إذا ذاب الجليد"], ["One small change", "تغيير صغير واحد"], ["The woman who studied bees", "العالمة التي درست النحل"], ["The island that moved", "الجزيرة التي تحركت"], ["How paper is made", "كيف يُصنع الورق"], ["The deep ocean", "المحيط العميق"], ["A false story", "قصة كاذبة"], ["The old village", "القرية القديمة"], ["What the minister said", "ما قاله الوزير"], ["A town meeting", "اجتماع البلدة"], ["Living online", "الحياة على الإنترنت"], ["A fair society", "مجتمع عادل"], ["A good argument", "حجة جيدة"], ["Reading a study", "قراءة دراسة"], ["A confusing lecture", "محاضرة محيرة"], ["The shy speaker", "المتحدث الخجول"], ["Asking questions", "طرح الأسئلة"], ["Why do we forget?", "لماذا ننسى؟"], ["The exam I failed", "الاختبار الذي رسبت فيه"], ["A lucky mistake", "خطأ محظوظ"], ["The good leader", "القائد الجيد"], ["Cities and cars", "المدن والسيارات"], ["Never too late", "لم يفت الأوان"], ["The day of the test", "يوم الاختبار"]];
 for(const[w,m,a,e]of MORE)WORDS.push({w,m,e,a});
 // How each word sounds, in Arabic letters (گ = hard g, ڤ = v).
-`بَارُو|جِرْنِي|إِمْبْرُوڤ|بِزِي|دِسَايد|إرَايڤ|كْرَاودِد|فِرْگِت|هَابِت|هِلْثِي|إِنْڤَايت|نِيبِر|كْوَايَت|رِسِيڤ|شِر|سْبِنْد|تَايدِي|يُوسْفَل|وِيت|وِيكْلِي|أَبْرُود|أولْمُوسْت|سِلَبْرِيت|تْشُويس|دِلِي|إِنَف|إِكْسْبْلِين|گِسْت|بْرِفِر|سَدَنْلِي|أَتِنْد|أَڤِيلَبَل|كَامْبَس|دِدْلَاين|دِگْرِي|دِسْكْرَايب|دِسْتَنْس|فِيل|نَالِج|لِكْتْشِر|لُوكَل|مَادِرْن|أَبَزِت|بَاسِنْجِر|بَابْيُلِر|بْرِبِر|بْرَاگْرِس|رِيتْش|رِسِرْتْش|سْكَالِرْشِب|سْكِل|سَبْجِكْت|سَكْسِيد|سَجِسْت|سَمِرِي|سِرَاونْد|تْرَافِك|أَنْدِرْسْتَانْد|ڤَالْيُووَبَل|وَايد|أَدْڤَايس|أَڤُويد|بِهِيڤْيِر|كَانْفِدَنْت|كْيُور|دِزِيز|إِفِرْت|إِنْكِرِج|إِكْسِرْسَايز|جِنِرَس|أَنِسْت|إِنْجِرِي|لُونْلِي|مِنْتَل|مُود|نِرْڤَس|بِيشَنْت|بْرِڤِنْت|رِكَڤِر|رِدُوس|رِلِيشَنْشِب|رِلَاي|رِسْبِكْت|سْتْرِس|سَبُورْت|سِمْبْتَم|تْرِيتْمَنْت|تْرَسْت|وِيكْنَس|وَايز|أَفُورْد|أَبْلَاي|بِنِفِت|كِرِير|كَالِيگ|كَسْتَمِر|دِمَانْد|إرْن|إِمْبْلُوي|إِكْسْبِنْس|إِكْسْبِيَرِيَنْس|گُدْز|إِنْكْرِيس|إِنْڤِسْت|لُون|مَانِج|نِگُوشِيِيت|أَبِرْتُونِتِي|أون|بْرَافِت|بْرَمُوت|كْوُولِتِي|رِبْلِيس|رِكْوَايِر|رِتَايِر|رِوُورْد|شُورْتِج|سَبْلَاي|تَاسْك|وِيسْت|أَبْسُورْب|أَدَابْت|أَتْمَسْفِير|كْلَايمَت|كَنْسُوم|كْرِيِيت|كْرَاب|دَامِج|دِزِرْت|دِسْكَڤِر|دْرَاوت|إِنِرْجِي|إِنْڤَايرَنْمَنْت|إِسْتِمَت|إِڤِدَنْس|إِكْسْبِرِمَنْت|إِكْسْتِنْكْت|فْيُووَل|هَارْڤِسْت|مِجِر|مِثَد|أَبْزِرْڤ|بَلُوشَن|بْرِدِكْت|رِر|رِسُورْس|سْبِيسِيز|سِرْفِس|سِرْڤَايڤ|تِمْبْرِتْشِر|أَدْڤِرْتَايز|أَنَاونْس|آرْگْيُو|أودِيَنْس|أَوِر|سِتِزَن|كَمْيُونِتِي|كَنْتْرِبْيُوت|كَنْڤِنْس|كْرَايم|كَلْتْشِر|دِبِيت|دِكْلَاين|إيكْوَل|إِكْسْبَانْد|فُورْس|جِنِرِيشَن|گَڤِرْنْمَنْت|إِنْفْلُووَنْس|إِشُو|مَجُورِتِي|مِثَد أَڤ تْرَانْسْبُورْت|بَاڤِرْتِي|بْرَايڤَسِي|بَبْلِش|رِلَايَبَل|سَسَايَتِي|تْرَدِشَن|ڤَالَنْتِير|وَايدْسْبْرِد|أَكْيُورَت|أَنَلَايز|أَبْرُوتْش|أَسُوم|كَانْسِبْت|كَنْكْلُود|كَانْسِكْوَنْس|كَنْسِسْت|كَانْتْرَاسْت|دِفَاين|دِمَنْسْتْرِيت|دِسْبَايت|إِسِنْشَل|فَاكْتِر|فَنْكْشَن|آيدِنْتِفَاي|إِمْبْلَاي|إِنْدِكِيت|إِنْتِرْبْرِت|مِينْتِين|أَبْتِين|أَكِر|بَارْتِسِبِيت|بْرَايمِرِي|رِلِڤَنْت|سِگْنِفِكَنْت|سِمِلِر|سُورْس|ثِيَرِي|ڤِرِي|أَبَانْدَن|أَبَنْدَنْت|أَكْوَايِر|أَدْڤَكِيت|أَمْبِگْيُووَس|أَنْتِسِبِيت|كَامْبْرِيهِنْسِڤ|كَنْسِدِرَبَل|كَانْتْرَڤِرْشَل|كْرُوشَل|دِمِنِش|دَايڤِرْس|إِمِرْج|إِنْهَانْس|إِسْتَابْلِش|إِكْسِيد|فُورْمِر|گْرَاجُووَلِي|إِنِڤِتَبَل|إِنِشَل|نِگْلِكْت|نِڤِرْذَلِس|أَبْسْتَكَل|بِرْسِسْت|بْرِسَايس|رِلَكْتَنْت|رِڤِيل|سَبْسِكْوَنْتْلِي|سَفِشَنْت|ڤَلْنِرَبَل|جَاب|إرِيَ|نُورْمَل|تِيم|رِلَاكْس|گُول|أَتْشِيڤ|سْكِجُول|آيتَم|بَازِتِڤ|بِرْتْشِس|بْرِيڤِيَس|كَبَل|أَسِسْت|فَاينَل|بَارْتْنِر|سِلِكْت|بْرَاسِس|إرِر|رِمُوڤ|سَايت|كَنْسْتْرَكْت|بْرَاجِكْت|لِيبَل|ڤِزِبَل|لُوكِيت|رِسْبَانْد|كَانْتَاكْت|سِكْيُورِتِي|إِمِج|تْشَابْتِر|تَابِك|فُوكَس|بَارَگْرَاف|إِدِت|إِنْكَم|گْرَانْت|فِي|تْرَانْسْبُورْت|مِنِمَم|أَكَدِمِك|فَسِلِتِي|أَكْسِس|رِجِسْتِر|سِكْشَن|رِيجَن|رَاوت|بِيَرِيَد|فِيتْشِر|أَدَلْت|كَمْبْيُوت|كْرِيِيتِڤ|سْتْرَكْتْشِر|فْلِكْسِبَل|گْرِيد|مِيدِيَم|كَمْيُونِكِيت|إِنْتِرَاكْت|أَبْشَن|كَمْبَاين|فِزِكَل|أَفِكْت|إِكْسْبِرْت|إِمْبَاكْت|رِسْتْرِكْت|بَالِسِي|إِنِشِيَتِڤ|أَنْيُووَل|إِنْڤَالْڤ|بَارْتِسِبَنْت|إِنْجِر|ڤِيَكَل|رِيَاكْت|مِدِكَل|إيد|كَنْسَلْت|سَامْبَل|دِتِكْت|نِگَتِڤ|رِلِيف|تِكْنَالَجِي|مَانِتِر|دِيتَ|بْرَسِيجِر|إِنْدِڤِجُووَل|سْتْرَاتَجِي|كَمِت|نْيُوتْرِشَن|أَجَسْت|إِڤِنْتْشُووَلِي|دَاكْيُومَنْت|أَبْرُوبْرِيَت|بِرْمِت|أَسِسْتَنْس|إِنْشُور|بْرَفِشَنَل|بْرَايِر|سْبَسِفِك|إِمْفَسِس|إِمْبْرِس|فَاينَانْس|دِزَاين|مَارْكِت|رِسْك|بِرْسُو|كَانْتْرَاكْت|لِيگَل|كْلُوز|أولْتِر|گَارَنْتِي|كُورْبِرَت|إِكَانَمِي|بِرْسِنْت|سْتَاف|دِسْتْرِبْيُوت|لِيبِر|جِنْدِر|سِكْتِر|كَامْبَنْسِيت|فَنْد|گْلُوبَل|لِيِر|رِلِيس|كُوسْتَل|سْتِيبَل|تْرَانْسْفُورْم|دِكْرِيس|أولْتِرْنَتِڤ|سَسْتِين|جِنِرِيت|إِنْڤِسْتِگِيت|ڤِجُووَل|كَامْبْلِكْس|تْرَانْسْفِر|كَالَنِي|آيسَلِيت|يُونِيك|إِڤَالْڤ|إِنْڤِيد|أَلْتِمَتْلِي|مَتِيرِيَل|كِمِكَل|كَنْڤِرْت|إِكْسْتِرْنَل|مَانْيُوفَاكْتْشِر|إِكْسْبْلُور|إِكْوِبْمَنْت|أَنْدِرْگُو|إِكْسْبُوز|فِنَامِنَن|مِيدِيَ|كَامِنْت|إِدِتِر|ڤِرِفَاي|رِتْرَاكْت|مَايگْرِيت|دِكِيد|رِسْتُور|سِمْبَل|هِرِتِج|مِنِسْتِر|رِفُورْم|سْتَتِسْتِك|كْلَارِفَاي|دِنَاي|أَثُورِتِي|رِزِدَنْت|أَبْجِكْت|بْرَبُوز|كَامْبْرَمَايز|نِتْوِرْك|تْرِنْد|آيدِنْتِتِي|رِگْيُلِيت|بَايَس|وِلْفِر|دِسْكْرِمِنِيت|إِثْنِك|جَسْتِفَاي|إِنْتِگْرِيت|لَاجِك|ڤَالِد|سَايت|سَمِرَايز|كُوهِيرَنْت|هَايبَاثَسِس|ڤِرِيَبَل|رَانْدَم|آوتْكَم|أَبْجِكْتِڤ|أَبْسْتْرَاكْت|إِلَسْتْرِيت|بْرِنْسِبَل|بِرْسِيڤ|إِنْسَايت|كَانْفْرَنْس|دِسْبْلِي|تِكْنِكَل|أَتِتُود|فِيدْبَاك|سِرْڤِي|كَاتِگِرِي|نُوتْرَل|إِكْوِيت|بْرَبُورْشَن|كَبَاسِتِي|رِتِين|إِنْتِرْڤَل|رِيِنْفُورْس|كْرُوشَلِي|أَنْدِرِسْتِمِيت|أَلَكِيت|بْرَايُورِتِي|أوڤِرْكَم|مُوتِڤِيت|كَنْتَامِنِيت|أوڤِرْلُك|سَبْسْتَنْس|كُووِنْسَايد|رِڤَلُوشَن|إِنْتِگْرِتِي|دِلِگِيت|تْرَانْسْبَارَنْت|رِزَالْڤ|إِنْسْبَايِر|إِنْفْرَسْتْرَكْتْشِر|إِمْبْلِمِنْت|كَنْسْتْرِينْت|إِنْسِنْتِڤ|فَسِلِتِيت|سِلْدَم|أَنْدِرْتِيك|بِرْسِڤِير|أَكَامْبْلِش|وِرَاز|ثَرُو|سَايمَلْتِينِيَسْلِي|إِلِمِنِيت|هِنْس|أَتِين`.split("|").forEach((p,i)=>WORDS[i].p=p);
+`بَارُو|جِرْنِي|إِمْبْرُوڤ|بِزِي|دِسَايد|أَرَايڤ|كْرَاودِد|فِرْگِت|هَابِت|هِلْثِي|إِنْڤَايت|نِيبِر|كْوَايَت|رِسِيڤ|شِر|سْبِنْد|أَبْرِيشِيِيت|يُوسْفَل|وِيت|وِيكْلِي|أَبْرُود|أولْمُوسْت|سِلَبْرِيت|تْشُويس|دِلِي|إِنَف|إِكْسْبْلِين|گِسْت|بْرِفِر|سَدَنْلِي|أَتِنْد|أَڤِيلَبَل|كَامْبَس|دِدْلَاين|دِگْرِي|دِسْكْرَايب|دِسْتَنْس|فِيل|نَالِج|لِكْتْشِر|لُوكَل|مَادِرْن|أَبَزِت|بَاسِنْجِر|بَابْيُلِر|بْرِبِر|بْرَاگْرِس|رِيتْش|رِسِرْتْش|سْكَالِرْشِب|سْكِل|سَبْجِكْت|سَكْسِيد|سَجِسْت|سَمِرِي|سِرَاونْد|تْرَافِك|أَنْدِرْسْتَانْد|ڤَالْيُووَبَل|وَايد|أَدْڤَايس|أَڤُويد|بِهِيڤْيِر|كَانْفِدَنْت|كْيُور|دِزِيز|إِفِرْت|إِنْكِرِج|إِكْسِرْسَايز|كِيبَبَل|أَنِسْت|إِنْجِرِي|كَانْفْلِكْت|مِنْتَل|مُود|نِرْڤَس|بِيشَنْت|بْرِڤِنْت|رِكَڤِر|رِدُوس|رِلِيشَنْشِب|رِلَاي|رِسْبِكْت|سْتْرِس|سَبُورْت|سِمْبْتَم|تْرِيتْمَنْت|تْرَسْت|وِيكْنَس|وَايز|أَفُورْد|أَبْلَاي|بِنِفِت|كِرِير|كَالِيگ|كَسْتَمِر|دِمَانْد|إرْن|إِمْبْلُوي|إِكْسْبِنْس|إِكْسْبِيَرِيَنْس|گُدْز|إِنْكْرِيس|إِنْڤِسْت|لُون|مَانِج|نِگُوشِيِيت|أَبِرْتُونِتِي|أون|بْرَافِت|بْرَمُوت|كْوُولِتِي|رِبْلِيس|رِكْوَايِر|رِتَايِر|رِوُورْد|رِڤَنُو|سَبْلَاي|تَاسْك|وِيسْت|أَبْسُورْب|أَدَابْت|أَتْمَسْفِير|كْلَايمَت|كَنْسُوم|كْرِيِيت|كْرَاب|دَامِج|دِزِرْت|دِسْكَڤِر|كَلَابْس|إِنِرْجِي|إِنْڤَايرَنْمَنْت|إِسْتِمَت|إِڤِدَنْس|إِكْسْبِرِمَنْت|إِنُورْمَس|فْيُووَل|هَارْڤِسْت|مِجِر|مِثَد|أَبْزِرْڤ|بَلُوشَن|بْرِدِكْت|رِر|رِسُورْس|سْبِيسِيز|سِرْفِس|سِرْڤَايڤ|تِمْبْرِتْشِر|أَدْڤِرْتَايز|أَنَاونْس|آرْگْيُو|أودِيَنْس|أَوِر|سِتِزَن|كَمْيُونِتِي|كَنْتْرِبْيُوت|كَنْڤِنْس|كْرَايم|كَلْتْشِر|دِبِيت|دِكْلَاين|إيكْوَل|إِكْسْبَانْد|فُورْس|جِنِرِيشَن|گَڤِرْنْمَنْت|إِنْفْلُووَنْس|إِشُو|مَجُورِتِي|دِڤَايس|بَاڤِرْتِي|ڤِرْجَن|بَبْلِش|رِلَايَبَل|سَسَايَتِي|تْرَدِشَن|ڤَالَنْتِير|وَايدْسْبْرِد|أَكْيُورَت|أَنَلَايز|أَبْرُوتْش|أَسُوم|كَانْسِبْت|كَنْكْلُود|كَانْسِكْوَنْس|كَنْسِسْت|كَانْتْرَاسْت|دِفَاين|دِمَنْسْتْرِيت|دِسْبَايت|إِسِنْشَل|فَاكْتِر|فَنْكْشَن|آيدِنْتِفَاي|إِمْبْلَاي|إِنْدِكِيت|إِنْتِرْبْرِت|مِينْتِين|أَبْتِين|أَكِر|بَارْتِسِبِيت|بْرَايمِرِي|رِلِڤَنْت|سِگْنِفِكَنْت|سِمِلِر|سُورْس|ثِيَرِي|ڤِرِي|أَبَانْدَن|أَدِكْوَت|أَكْوَايِر|أَدْڤَكِيت|أَمْبِگْيُووَس|أَنْتِسِبِيت|كَامْبْرِيهِنْسِڤ|كَنْسِدِرَبَل|كَانْتْرَڤِرْشَل|كْرُوشَل|رِجِكْت|دَايڤِرْس|إِمِرْج|إِنْهَانْس|إِسْتَابْلِش|إِكْسِيد|فُورْمِر|گْرَاجُووَلِي|إِنِڤِتَبَل|إِنِشَل|نِگْلِكْت|نِڤِرْذَلِس|تْشَالِنْج|بِرْسِسْت|بْرِسَايس|رِلَكْتَنْت|رِڤِيل|سَبْسِكْوَنْتْلِي|سَفِشَنْت|تِمْبِرِرِي|جَاب|إرِيَ|نُورْمَل|تِيم|رِلَاكْس|گُول|أَتْشِيڤ|سْكِجُول|آيتَم|بَازِتِڤ|بِرْتْشِس|بْرِيڤِيَس|كَبَل|أَسِسْت|فَاينَل|بَارْتْنِر|سِلِكْت|بْرَاسِس|إرِر|رِمُوڤ|سَايت|كَنْسْتْرَكْت|بْرَاجِكْت|لِيبَل|ڤِزِبَل|لُوكِيت|رِسْبَانْد|كَانْتَاكْت|سِكْيُورِتِي|إِمِج|تْشَابْتِر|تَابِك|فُوكَس|بَارَگْرَاف|إِدِت|إِنْكَم|گْرَانْت|فِي|تْرَانْسْبُورْت|مِنِمَم|أَكَدِمِك|فَسِلِتِي|أَكْسِس|رِجِسْتِر|سِكْشَن|رِيجَن|رَاوت|بِيَرِيَد|فِيتْشِر|أَدَلْت|كَمْبْيُوت|كْرِيِيتِڤ|سْتْرَكْتْشِر|فْلِكْسِبَل|گْرِيد|مِيدِيَم|كَمْيُونِكِيت|إِنْتِرَاكْت|أَبْشَن|كَمْبَاين|فِزِكَل|أَفِكْت|إِكْسْبِرْت|إِمْبَاكْت|رِسْتْرِكْت|بَالِسِي|إِنِشِيَتِڤ|أَنْيُووَل|إِنْڤَالْڤ|بَارْتِسِبَنْت|إِنْجِر|ڤِيَكَل|رِيَاكْت|مِدِكَل|إيد|كَنْسَلْت|سَامْبَل|دِتِكْت|نِگَتِڤ|رِلِيف|تِكْنَالَجِي|مَانِتِر|دِيتَ|بْرَسِيجِر|إِنْدِڤِجُووَل|سْتْرَاتَجِي|كَمِت|أَبْڤِيَس|أَجَسْت|إِڤِنْتْشُووَلِي|دَاكْيُومَنْت|أَبْرُوبْرِيَت|بِرْمِت|أَسِسْتَنْس|إِنْشُور|بْرَفِشَنَل|بْرَايِر|سْبَسِفِك|إِمْفَسِس|إِمْبْرِس|فَاينَانْس|دِزَاين|مَارْكِت|رِسْك|بِرْسُو|كَانْتْرَاكْت|لِيگَل|كْلُوز|أولْتِر|گَارَنْتِي|كُورْبِرَت|إِكَانَمِي|بِرْسِنْت|سْتَاف|دِسْتْرِبْيُوت|لِيبِر|جِنْدِر|سِكْتِر|كَامْبَنْسِيت|فَنْد|گْلُوبَل|لِيِر|رِلِيس|سَايكَل|سْتِيبَل|تْرَانْسْفُورْم|دِكْرِيس|أولْتِرْنَتِڤ|سَسْتِين|جِنِرِيت|إِنْڤِسْتِگِيت|ڤِجُووَل|كَامْبْلِكْس|تْرَانْسْفِر|كَالَنِي|آيسَلِيت|يُونِيك|إِڤَالْڤ|إِنْڤِيد|أَلْتِمَتْلِي|مَتِيرِيَل|كِمِكَل|كَنْڤِرْت|إِكْسْتِرْنَل|مَانْيُوفَاكْتْشِر|إِكْسْبْلُور|إِكْوِبْمَنْت|أَنْدِرْگُو|إِكْسْبُوز|فِنَامِنَن|مِيدِيَ|كَامِنْت|إِدِتِر|كَنْفِرْم|رِڤَايز|مَايگْرِيت|دِكِيد|رِسْتُور|سِمْبَل|فَاونْدِيشَن|مِنِسْتِر|رِفُورْم|سْتَتِسْتِك|كْلَارِفَاي|دِنَاي|أَثُورِتِي|رِزِدَنْت|أَبْجِكْت|بْرَبُوز|كَامْبْرَمَايز|نِتْوِرْك|تْرِنْد|آيدِنْتِتِي|رِگْيُلِيت|بَايَس|وِلْفِر|دِسْكْرِمِنِيت|إِثْنِك|جَسْتِفَاي|إِنْتِگْرِيت|لَاجِك|ڤَالِد|سَايت|سَمِرَايز|كُوهِيرَنْت|هَايبَاثَسِس|ڤِرِيَبَل|رَانْدَم|آوتْكَم|أَبْجِكْتِڤ|أَبْسْتْرَاكْت|إِلَسْتْرِيت|بْرِنْسِبَل|بِرْسِيڤ|إِنْسَايت|كَانْفْرَنْس|دِسْبْلِي|تِكْنِكَل|أَتِتُود|فِيدْبَاك|سِرْڤِي|كَاتِگِرِي|نُوتْرَل|رِينْج|بْرَبُورْشَن|كَبَاسِتِي|رِتِين|إِنْتِرْڤَل|رِيِنْفُورْس|فِرْذِرْمُور|أَنْدِرِسْتِمِيت|أَلَكِيت|بْرَايُورِتِي|أوڤِرْكَم|مُوتِڤِيت|إِنْكَاونْتِر|تْرِيس|سَبْسْتَنْس|سِرْكَمْسْتَانْس|رِڤَلُوشَن|إِنْتِگْرِتِي|إِڤَالْيُووِيت|مَتْشُور|رِزَالْڤ|إِنْسْبَايِر|إِنْفْرَسْتْرَكْتْشِر|إِمْبْلِمِنْت|كَنْسْتْرِينْت|إِنْسِنْتِڤ|فَسِلِتِيت|دِڤُوت|أَنْدِرْتِيك|إِنْتِنْس|أَكَامْبْلِش|وِرَاز|كَانْسْتَنْت|سَايمَلْتِينِيَسْلِي|إِلِمِنِيت|هِنْس|بَتِنْشَل`.split("|").forEach((p,i)=>WORDS[i].p=p);
+// Where each word is used. d: everyday list (NGSL), a: academic list (AWL or NAWL), b: both.
+const USE="ddddddddddddddddbddddddddddddddbaadddddbddddddddbaddddbdddddddddaddddbdbbbddddbddbdbddddddddbdbddddddadbddddddbddbddbdbdabddbbddddbbbbbdbdadbddbdbddbdddddbdbbbdbbbdbdbddbbbdbabdbbabbbbbbbbbbbbdbbbbbbbabbbbbbbbbbbbbabbbbbbabbbbddabdbbababbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbabdbbbabbbbbbbbbbbbdbbdbbbbbbbbbbbbdbbbbbbdbbddbbbbbbbbbdbbbbabbbbbbbdbbbbbbbabbbabdbbbddbbbbabbbbabbbbddbababdddbbbbbbabbbbabbabbbbbbbbbbbbbbabbabbbbaabaabdbbbdbbabbbdabbbabbbdbbabbb";
 
 // Grammar. g: correct option first, last field is the reason. e: [part] marks; index of wrong part | correction | reason.
 const GRAMMAR=[
@@ -944,7 +948,7 @@ const EX_AR=`هل يمكنني استعارة قلمك لدقيقة؟
 استلمت بريدًا إلكترونيًا من الكلية.
 نتشارك شقة بالقرب من الجامعة.
 يقضي ساعتين يوميًا على هاتفه.
-غرفتها مرتبة دائمًا.
+أقدّر مساعدتك كثيرًا.
 هذه الخريطة مفيدة جدًا.
 من فضلك انتظر الطبيب هنا.
 لدينا اجتماع أسبوعي يوم الاثنين.
@@ -997,10 +1001,10 @@ const EX_AR=`هل يمكنني استعارة قلمك لدقيقة؟
 تعلّم لغة يتطلب جهدًا.
 شجعني والداي على الاستمرار.
 التمرين المنتظم يساعدك على النوم.
-هو كريم بوقته.
+هي ممرضة كفء جدًا.
 كن صادقًا بشأن أخطائك.
 لم يستطع اللعب بسبب إصابة في الركبة.
-شعرت بالوحدة في المدينة الجديدة.
+انتهى النزاع بين العائلتين.
 الراحة مفيدة لصحتك النفسية.
 يمكن للموسيقى أن تغيّر مزاجك.
 كنت متوترًا قبل الاختبار.
@@ -1044,7 +1048,7 @@ const EX_AR=`هل يمكنني استعارة قلمك لدقيقة؟
 تتطلب الوظيفة لغة إنجليزية جيدة.
 تقاعد والدي في الستين.
 حصل الفريق على مكافأة لنجاحه.
-هناك نقص في الماء.
+تضاعفت إيرادات الشركة هذا العام.
 لدى المستشفى إمداد جيد من الأدوية.
 تستغرق هذه المهمة عشر دقائق.
 لا تهدر وقتك.
@@ -1058,13 +1062,13 @@ const EX_AR=`هل يمكنني استعارة قلمك لدقيقة؟
 أتلف الفيضان منازل كثيرة.
 تنمو نباتات قليلة في الصحراء.
 اكتشف العلماء كوكبًا جديدًا.
-قتل الجفاف النباتات.
+انهار الجسر القديم بعد الفيضان.
 تأتي الطاقة الشمسية من الشمس.
 يجب أن نحمي البيئة.
 يقدّر الخبراء أن 200 طائر يعيش هنا.
 هناك دليل على أن النوم يساعد الذاكرة.
 أجرى الطلاب تجربة على الملح.
-الديناصورات منقرضة.
+الحوت حيوان هائل.
 البنزين وقود شائع.
 يعمل المزارعون بجد خلال الحصاد.
 تقيس هذه الأداة درجة الحرارة.
@@ -1099,9 +1103,9 @@ const EX_AR=`هل يمكنني استعارة قلمك لدقيقة؟
 للأصدقاء تأثير قوي علينا.
 الإسكان قضية خطيرة.
 نجحت أغلبية الطلاب.
-المترو وسيلة نقل رخيصة.
+يقيس هذا الجهاز نبضات قلبك.
 تحارب الجمعية الخيرية الفقر.
-يجب على المواقع أن تحمي خصوصيتنا.
+نزّل الإصدار الجديد من التطبيق.
 نُشر كتابها الأول عام 2020.
 هل هذا الموقع مصدر موثوق؟
 التعليم مفيد للمجتمع.
@@ -1139,7 +1143,7 @@ const EX_AR=`هل يمكنني استعارة قلمك لدقيقة؟
 غيّرت نظرية أينشتاين الفيزياء.
 تختلف الأسعار من متجر إلى آخر.
 هجروا القرية القديمة.
-الأسماك وفيرة في هذه البحيرة.
+النوم الكافي مهم للتعلم.
 يكتسب الأطفال اللغة بشكل طبيعي.
 يؤيد الأطباء المشي اليومي.
 كان السؤال غامضًا.
@@ -1148,7 +1152,7 @@ const EX_AR=`هل يمكنني استعارة قلمك لدقيقة؟
 أمضت وقتًا كبيرًا في ذلك.
 القانون الجديد مثير للجدل.
 التدريب حاسم للحصول على درجة جيدة.
-تضاءل الألم بعد ساعة.
+رفض المدير الخطة.
 سكان المدينة متنوعون.
 ظهرت مشكلات جديدة العام الماضي.
 يمكن للموسيقى أن تعزز الفيلم.
@@ -1160,14 +1164,14 @@ const EX_AR=`هل يمكنني استعارة قلمك لدقيقة؟
 كانت فكرتي المبدئية خاطئة.
 لا تهمل التدريب على الاستماع.
 كان الأمر صعبًا. ومع ذلك، انتهينا.
-الخوف عائق أمام التحدث.
+تعلم لغة هو تحدٍّ.
 إذا ثابرت فسترى النتائج.
 أعطني الوقت المحدد بدقة.
 كان مترددًا في الإجابة.
 كشفت الدراسة حقيقة مدهشة.
 انتقل إلى جدة وتزوج لاحقًا.
 هناك أدلة كافية.
-كبار السن معرّضون لخطر الحر.`.split("\n");
+هذه وظيفة مؤقتة فقط.`.split("\n");
 EX_AR.push(...MORE.map(x=>x[4]));
 
 // Arabic for the correct sentence of each grammar question: six lines per topic (3 choose, 3 find the error).
@@ -1559,11 +1563,40 @@ function pageToday(){const d=shown(),w=wk(d),n=sd(d),all=isDone(d),left=DAYS-cou
  (d===57||d===59?task(d,"e",d===59?"Full STEP mock test":"Half STEP mock test",d===59?"100 questions, 2 hours 45 minutes":"50 questions, 83 minutes","اختبار تجريبي بأسلوب ستيب"):d>56?task(d,"w","Your weakest words","20 words to review",AR.w)+task(d,"m","Your mistakes","20 STEP questions","راجع أخطاءك"):d%7===0?task(d,"t","Week "+w+" STEP test","30 questions, 50 minutes",AR.t):task(d,"w","Words","10 new words and your reviews",AR.w)+task(d,"y","Type the story: "+(STORIES[n]?.[0]||""),"10 sentences with today's academic words","اكتب القصة: "+(STORIES[n]?.[1]||""))+task(d,"g",GRAMMAR[Math.floor(n/2)].t,n%2?"Find the error, 3 questions":"Learn the rule, 3 questions",GRAMMAR_AR[Math.floor(n/2)])+task(d,"r",read?"Reading":"Listening",P?P.t:"A new text at "+LV[w-1]+" level",read?AR.r:AR.l)+task(d,"q","STEP quiz",S.quiz[d]?"Your score: "+S.quiz[d].ok+" of "+S.quiz[d].n:"10 STEP-style questions, 12 minutes","اختبار ستيب للدرس")+task(d,"s","Writing (extra)","Write 3 to 6 sentences and get automatic corrections",AR.s))+
  '</section><section class="box"><h3>Very busy today?</h3><p>Do only a short word review. It keeps your streak.</p><button data-start="w5">5-minute review</button></section><section><h2>Arabic translation</h2>'+sw("w","Words and terms")+sw("s","Sentences")+sw("x","Full texts")+'</section>'+voices()+'<section><h2>Sounds</h2>'+sw("fx","Answer sounds")+'</section><p id="note">'+esc(note)+'</p></div>'}
 function pagePractice(){const mist=Object.values(S.qs).filter(q=>!q.ok).length;
- return'<div class="in"><h1>Practice</h1><p style="margin-top:10px">Do more of what is hard for you.</p><section>'+[["b5","Sentences and words","Build sentences, listen and write"],["y5","Type a story","Write a story from your lessons, sentence by sentence"],["w5","Word review",due().length+" words are ready"],["m","Your mistakes",mist?mist+" questions to try again":"No grammar mistakes saved yet"],["nr","Extra reading","Read a text again"],["nl","Extra listening","Listen to a text again"],["ns","Writing","A new topic"]].map(([k,h,s])=>'<button class="task" data-start="'+k+'"><span></span><span><h3>'+h+'</h3><small>'+s+'</small></span><span aria-hidden="true">›</span></button>').join("")+'</section>'+voices()+'<section><h2>All stories</h2><p>Read them in English and Arabic, and type them.</p>'+WEEKS.map((n,w)=>'<details><summary>Week '+(w+1)+': '+n+'</summary>'+[0,1,2,3,4,5].map(j=>{const t=w*6+j;return'<button class="task" data-story="'+t+'"><span></span><span><h3>'+esc(STORIES[t][0])+'</h3>'+ar(STORIES[t][1])+'</span><span aria-hidden="true">›</span></button>'}).join("")+'</details>').join("")+'</section><section><h2>All words</h2><p>Press a word to hear it.</p>'+WEEKS.map((n,w)=>'<details><summary>Week '+(w+1)+': '+n+'</summary>'+wordTable([...Array(30).keys()].flatMap(j=>[w*30+j]).concat([...Array(30).keys()].map(j=>240+w*30+j)),-1)+'</details>').join("")+'</section><section><h2>All grammar topics</h2>'+GRAMMAR.map((g,i)=>{const q=[0,1,2].flatMap(j=>[S.qs[i+"g"+j],S.qs[i+"e"+j]]),k=q.filter(x=>x?.ok).length;return'<div class="line"><button class="task" data-topic="'+i+'"><span></span><span><h3>'+esc(g.t)+'</h3>'+ar(GRAMMAR_AR[i])+'<small>'+(q.some(Boolean)?k+" of 6 correct":"Not started")+'</small></span><span aria-hidden="true">›</span></button>'+spk(g.t,'',1)+'</div>'}).join("")+'</section></div>'}
+ return'<div class="in"><h1>Practice</h1><p style="margin-top:10px">Do more of what is hard for you.</p><section>'+[["b5","Sentences and words","Build sentences, listen and write"],["y5","Type a story","Write a story from your lessons, sentence by sentence"],["w5","Word review",due().length+" words are ready"],["m","Your mistakes",mist?mist+" questions to try again":"No grammar mistakes saved yet"],["nr","Extra reading","Read a text again"],["nl","Extra listening","Listen to a text again"],["ns","Writing","A new topic"]].map(([k,h,s])=>'<button class="task" data-start="'+k+'"><span></span><span><h3>'+h+'</h3><small>'+s+'</small></span><span aria-hidden="true">›</span></button>').join("")+'</section>'+voices()+'<section><h2>All stories</h2><p>Read them in English and Arabic, and type them.</p>'+WEEKS.map((n,w)=>'<details><summary>Week '+(w+1)+': '+n+'</summary>'+[0,1,2,3,4,5].map(j=>{const t=w*6+j;return'<button class="task" data-story="'+t+'"><span></span><span><h3>'+esc(STORIES[t][0])+'</h3>'+ar(STORIES[t][1])+'</span><span aria-hidden="true">›</span></button>'}).join("")+'</details>').join("")+'</section><section><h2>STEP language</h2>'+ar("مصطلحات تتكرر في أسئلة الاختبارات")+'<details><summary>Question words</summary>'+termTable(ASKS)+'</details><details><summary>Linking words</summary>'+termTable(LINKS)+'</details></section><section><h2>All words</h2><p>Press a word to hear it.</p>'+WEEKS.map((n,w)=>'<details><summary>Week '+(w+1)+': '+n+'</summary>'+wordTable([...Array(30).keys()].flatMap(j=>[w*30+j]).concat([...Array(30).keys()].map(j=>240+w*30+j)),-1)+'</details>').join("")+'</section><section><h2>All grammar topics</h2>'+GRAMMAR.map((g,i)=>{const q=[0,1,2].flatMap(j=>[S.qs[i+"g"+j],S.qs[i+"e"+j]]),k=q.filter(x=>x?.ok).length;return'<div class="line"><button class="task" data-topic="'+i+'"><span></span><span><h3>'+esc(g.t)+'</h3>'+ar(GRAMMAR_AR[i])+'<small>'+(q.some(Boolean)?k+" of 6 correct":"Not started")+'</small></span><span aria-hidden="true">›</span></button>'+spk(g.t,'',1)+'</div>'}).join("")+'</section></div>'}
 function skills(){const o={},add=q=>{for(const k in q.sec||{}){const c=o[k]??=[0,0];c[0]+=q.sec[k][0];c[1]+=q.sec[k][1]}};[...Object.values(S.quiz),...Object.values(S.tests).map((t,i)=>({...t,t:+Object.keys(S.tests)[i]}))].sort((a,b)=>b.t-a.t).slice(0,10).forEach(add);return Object.keys(o).length?'<p>From your last 10 quizzes and tests.</p>'+secBars(o):""}
 const PHASES=[[1,2,"Weeks 1 and 2: build the base","A2 to B1","الأساس","50%"],[3,5,"Weeks 3 to 5: grow","B1","التوسع","65%"],[6,8,"Weeks 6 to 8: reach higher","B1 to B2","المستوى الأعلى","80%"]];
+// Words used in test questions, linking words, and study rules
+const ASKS=`main idea|the most important point of the text|الفكرة الرئيسية
+closest in meaning to|which word means almost the same|الأقرب في المعنى إلى
+it can be inferred that|the text does not say it, but it shows it|يمكن أن نستنتج أن
+according to the passage|the answer is written in the text|وفقًا للنص
+the author's purpose|why the writer wrote the text|هدف الكاتب
+refers to|which person or thing the word means|يشير إلى
+is mentioned as|the text gives this example or fact|ذُكر بوصفه
+NOT true / EXCEPT|three answers are right: find the wrong one|غير صحيح / ما عدا
+best title|the title that covers the whole text|أفضل عنوان
+implies|says something without direct words|يلمّح إلى
+is most likely to|will probably do this next|من المرجح أن
+choose the incorrect part|find the word or phrase with a mistake|اختر الجزء الخطأ`,LINKS=`however|but|ومع ذلك
+although|shows two facts that do not match|على الرغم من أن
+therefore|for this reason|لذلك
+as a result|because of this|نتيجةً لذلك
+due to|because of (+ noun)|بسبب
+in addition|also|بالإضافة إلى ذلك
+for instance|for example|على سبيل المثال
+on the other hand|shows the other side|من ناحية أخرى
+instead of|in place of|بدلًا من
+unless|if not|ما لم
+in order to|shows the purpose|من أجل أن
+rather than|and not|بدلًا من، لا
+in contrast|shows a clear difference|في المقابل
+in conclusion|to finish|في الختام`;
+const TIPS=[["Study at the same time every day", "ادرس في الوقت نفسه كل يوم. اربطه بشيء ثابت مثل قهوة المساء."], ["Do your word review first", "ابدأ بمراجعة الكلمات. المراجعة المتباعدة هي ما يثبّتها في الذاكرة."], ["On a busy day, do only the words", "في اليوم المزدحم أنجز الكلمات فقط. درس قصير أفضل من انقطاع."], ["Say it aloud before you see the answer", "قل الإجابة بصوتك قبل أن تراها. محاولة التذكر أقوى من القراءة."], ["Read the question before the text", "في القراءة اقرأ السؤال أولًا ثم ابحث عن الإجابة في النص."], ["Remove wrong answers, choose and move on", "استبعد الخيارات الخاطئة، اختر، وانتقل. لا تتوقف طويلًا عند سؤال واحد."], ["Repeat your mistakes every week", "أعد أخطاءك كل أسبوع من صفحة التدريب قبل الاختبار الأسبوعي."], ["Below the target? Repeat the test first", "إذا كانت نتيجتك أقل من هدف المرحلة فأعد الاختبار قبل الأسبوع التالي."]];
+const termTable=t=>'<table class="words"><thead><tr><th>English</th><th lang="ar">المعنى</th></tr></thead><tbody>'+t.split("\n").map(l=>{const[a,b,c]=l.split("|");return'<tr><td style="padding:10px 12px"><b>'+esc(a)+'</b><small class="use">'+esc(b)+'</small></td><td lang="ar" dir="rtl">'+esc(c)+'</td></tr>'}).join("")+'</tbody></table>';
+const dicts=w=>{const q=encodeURIComponent(w);return'<p class="dl"><a target="_blank" rel="noopener noreferrer" href="https://dictionary.cambridge.org/dictionary/english-arabic/'+q+'">Cambridge</a><a target="_blank" rel="noopener noreferrer" href="https://www.oxfordlearnersdictionaries.com/definition/english/'+q+'">Oxford</a></p>'};
 function pagePlan(){const now=shown(),cw=now>56?9:wk(now),day=(d,t,sub)=>'<div class="pd '+(isDone(d)?"y":d===now?"n":"")+'"><b>'+(isDone(d)?"✓":d)+'</b><span>'+t+'<small>'+sub+'</small></span></div>';
- return'<div class="in"><h1>Your 60-day plan</h1><p style="margin-top:10px">One goal: B2 English and 80% in STEP practice. Every lesson joins words, a story, grammar, reading or listening, and a STEP quiz.</p>'+ar("هدف واحد: مستوى B2 و80% في تدريبات ستيب")+'<div style="height:22px"></div>'+PHASES.map(([a,b,t,lv,ta,goal])=>'<section><h2 style="margin-bottom:2px">'+t+'</h2>'+ar(ta)+'<p style="margin:8px 0">Level: '+lv+'. Weekly STEP test target: <b>'+goal+'</b>.</p>'+WEEKS.map((n,i)=>{const w=i+1;if(w<a||w>b)return"";return'<details '+(w===cw?"open":"")+'><summary>Week '+w+': '+n+'</summary>'+[1,2,3,4,5,6].map(j=>{const d=i*7+j,k=sd(d),g=Math.floor(k/2),P=(k%2?LISTEN:READ)[g];return day(d,esc(STORIES[k][0])+' '+(on("w")?'<bdi class="ars" lang="ar" style="display:inline">'+STORIES[k][1]+'</bdi>':""),esc(GRAMMAR[g].t)+". "+(k%2?"Listening: ":"Reading: ")+esc(P.t))}).join("")+day(i*7+7,"STEP test","30 questions on weeks 1 to "+w)+'</details>'}).join("")+'</section>').join("")+'<section><h2 style="margin-bottom:2px">Days 57 to 60: test practice</h2>'+ar("الاختبارات التجريبية")+day(57,"Half mock test","50 questions")+day(58,"Review","Your mistakes and weakest words")+day(59,"Full mock test","100 questions")+day(60,"Last review","Your mistakes and weakest words")+'</section><section class="box"><h3>Your day</h3><p>In the app, about 50 minutes: words 15, story 10, grammar 5, reading or listening 8, STEP quiz 12. Then writing, 10 minutes.</p><p>Outside the app, 2 hours or more: easy videos, podcasts and books in English.</p><p><small>The targets are goals for practice in this app. They do not promise a STEP score.</small></p></section></div>'}
+ return'<div class="in"><h1>Your 60-day plan</h1><p style="margin-top:10px">One goal: B2 English and 80% in STEP practice. Every lesson joins words, a story, grammar, reading or listening, and a STEP quiz.</p>'+ar("هدف واحد: مستوى B2 و80% في تدريبات ستيب")+'<details style="margin:14px 0 22px"><summary>How to reach 80%</summary>'+TIPS.map(([a,b],i)=>'<div class="pd"><b>'+(i+1)+'</b><span>'+a+'<small lang="ar" dir="rtl">'+b+'</small></span></div>').join("")+'</details>'+PHASES.map(([a,b,t,lv,ta,goal])=>'<section><h2 style="margin-bottom:2px">'+t+'</h2>'+ar(ta)+'<p style="margin:8px 0">Level: '+lv+'. Weekly STEP test target: <b>'+goal+'</b>.</p>'+WEEKS.map((n,i)=>{const w=i+1;if(w<a||w>b)return"";return'<details '+(w===cw?"open":"")+'><summary>Week '+w+': '+n+'</summary>'+[1,2,3,4,5,6].map(j=>{const d=i*7+j,k=sd(d),g=Math.floor(k/2),P=(k%2?LISTEN:READ)[g];return day(d,esc(STORIES[k][0])+' '+(on("w")?'<bdi class="ars" lang="ar" style="display:inline">'+STORIES[k][1]+'</bdi>':""),esc(GRAMMAR[g].t)+". "+(k%2?"Listening: ":"Reading: ")+esc(P.t))}).join("")+day(i*7+7,"STEP test","30 questions on weeks 1 to "+w)+'</details>'}).join("")+'</section>').join("")+'<section><h2 style="margin-bottom:2px">Days 57 to 60: test practice</h2>'+ar("الاختبارات التجريبية")+day(57,"Half mock test","50 questions")+day(58,"Review","Your mistakes and weakest words")+day(59,"Full mock test","100 questions")+day(60,"Last review","Your mistakes and weakest words")+'</section><section class="box"><h3>Your day</h3><p>In the app, about 50 minutes: words 15, story 10, grammar 5, reading or listening 8, STEP quiz 12. Then writing, 10 minutes.</p><p>Outside the app, 2 hours or more: easy videos, podcasts and books in English.</p><p><small>The targets are goals for practice in this app. They do not promise a STEP score.</small></p></section></div>'}
 let sure=false;
 function pageProgress(){const T=Object.keys(S.tests).sort().map(k=>S.tests[k]),known=Object.values(S.words).filter(w=>w.b>=3).length,dow=new Date().getDay(),b=-(27+dow);let cal="";for(let i=b;i<=6-dow;i++){const k=plus(i);cal+='<i class="'+(S.days[k]?"y ":"")+(i===0?"n":"")+'">'+(+k.slice(8))+'</i>'}
  const ex=S.exam.v,dl=ex?Math.round((new Date(ex+"T12:00")-new Date(today()+"T12:00"))/864e5):null;
@@ -1575,7 +1608,8 @@ function exercise(s){const w=WORDS[s.word],off=R.pick!=null,put=R.put||[];
  const ear=s.x==="ear"&&!R.deaf,b=(i,k)=>'<button data-'+k+'="'+i+'" '+(off||(k==="tile"&&put.includes(i))?"disabled":"")+' '+(off&&k==="un"?'style="color:var(--ink);background:var(--pale)"':"")+'>'+esc(s.t[i])+'</button>';
  return'<p class="ask">'+(ear?"Listen and build the sentence":"Build this sentence in English")+'</p>'+ar(ear?"استمع ثم رتّب الكلمات":"رتّب الكلمات لتكوين الجملة")+(ear?'<div class="row" style="margin-top:14px"><button class="go" data-say="'+esc(w.e)+'">Play (متوازن)</button><button data-slow="'+esc(w.e)+'">Slow (بطيء)</button><button id="deaf">I can\'t listen now</button></div><p id="snd" role="status" style="margin:8px 0 0"></p>':'<p class="arq" lang="ar" dir="rtl">'+esc(EX_AR[s.word])+'</p>')+
   '<div class="tiles line2" aria-label="Your sentence">'+put.map(i=>b(i,"un")).join("")+'</div><div class="tiles">'+s.t.map((_,i)=>b(i,"tile")).join("")+'</div>'+(off?"":'<button class="go wide" id="try" style="margin-top:22px" '+(put.length?"":"disabled")+'>Check</button>')}
-const wordTable=(ids,p)=>'<table class="words"><thead><tr><th>English</th>'+(on("w")?'<th lang="ar">المعنى</th><th lang="ar">النطق</th>':"<th>Meaning</th>")+'</tr></thead><tbody>'+ids.map(i=>{const w=WORDS[i];return'<tr class="'+(i===p?"sel":"")+'"><td><button data-row="'+i+'">'+esc(w.w)+'</button></td>'+(on("w")?'<td lang="ar" dir="rtl">'+esc(w.a)+'</td><td lang="ar" dir="rtl" class="pr">'+esc(w.p)+'</td>':'<td>'+esc(w.m)+'</td>')+'</tr>'}).join("")+'</tbody></table>';
+const useOf=i=>{const u=USE[i]||'d';return'<small class="use" lang="ar">'+(u==='b'?'يومية وأكاديمية':u==='a'?'أكاديمية':'يومية')+'</small>'};
+const wordTable=(ids,p)=>'<table class="words"><thead><tr><th>English</th>'+(on("w")?'<th lang="ar">المعنى</th><th lang="ar">النطق</th>':"<th>Meaning</th>")+'</tr></thead><tbody>'+ids.map(i=>{const w=WORDS[i];return'<tr class="'+(i===p?"sel":"")+'"><td><button data-row="'+i+'">'+esc(w.w)+useOf(i)+'</button></td>'+(on("w")?'<td lang="ar" dir="rtl">'+esc(w.a)+'</td><td lang="ar" dir="rtl" class="pr">'+esc(w.p)+'</td>':'<td>'+esc(w.m)+'</td>')+'</tr>'}).join("")+'</tbody></table>';
 function sheet(s){if(R.pick==null)return"";const ok=R.good??R.pick===s.a,w=WORDS[s.word];let b="";
  if(w){b='<p><b>'+esc(w.w)+'</b> '+spk(w.w)+(on("w")?' <bdi class="ar" lang="ar">'+esc(w.a)+'</bdi> <bdi class="pr" lang="ar">('+esc(w.p)+')</bdi>':"")+'</p><p>'+esc(w.e)+' '+spk(w.e)+'</p>'+(on("s")||s.p?'<p class="art" lang="ar" dir="rtl" style="margin:0 0 10px">'+esc(EX_AR[s.word])+'</p>':"")}
  else if(s.x!=="match")b=(s.top!=null&&s.q.includes("___")?'<p>'+esc(full(s))+' '+spk(full(s))+'</p>':"")+(s.wa?'<p>Answer: <b>'+esc(s.o[s.a])+'</b></p><p class="art" lang="ar" dir="rtl">'+esc(s.wa)+'</p>':arS(gar(s.id)))+(s.why?'<p>'+esc(s.why)+'</p>':'');
@@ -1590,8 +1624,8 @@ function pageRun(){const s=R.steps[R.i],back='<div class="row" style="justify-co
  if(!R.steps.length)return wrap('<h2 style="margin-top:22px">Nothing to practise here yet</h2><p>'+(R.k==="m"?"Your wrong answers in grammar will appear here.":"No words are ready for review today. Do your daily words first.")+'</p>');
  if(R.end){const p=R.ok/R.n,nx=R.d&&!R.free?keysOf(R.d).find(k=>!S.tasks[R.d+"-"+k]):null;return wrap((R.k==="q"?'<h2 style="margin:26px 0 0">Lesson '+R.d+' complete</h2>'+ar("أنهيت الدرس"):"")+'<p class="word" style="margin:'+(R.k==="q"?14:34)+'px 0 8px">'+R.ok+' of '+R.n+' correct</p><p>'+(p>=.8?"Very good. You know this well.":p>=.5?"Good work. Look at your mistakes again tomorrow.":"This one was hard, and that is normal. Try it again in Practice.")+'</p><button class="go wide" '+(nx?'data-start="'+nx+'" data-day="'+R.d+'">'+(nx==="q"?"Start the STEP quiz (اختبار ستيب للدرس)":"Next task"):'id="quit2">Finish')+'</button>'+(R.k==="q"&&p<.7?'<button data-start="q" data-day="'+R.d+'" style="width:100%;text-align:center;margin-top:10px">Try the quiz again (أعد الاختبار)</button>':"")+(R.listen?'<h3 style="margin-top:26px">Text</h3>'+arTools()+passage():""))}
  let h='<div class="bar"><i style="width:'+R.i/R.steps.length*100+'%"></i></div>';
- if(s.table){const p=R.row??-1;return wrap(h+'<h2 style="margin-bottom:2px">'+(s.table[0]<240?"New words":"Academic words for STEP")+'</h2>'+ar(s.table[0]<240?"كلمات جديدة: اضغط على كل كلمة لتسمعها":"كلمات أكاديمية: اضغط على كل كلمة لتسمعها")+wordTable(s.table,p)+(p>=0?'<div class="box" style="margin-top:14px"><div class="row"><b style="font-size:20px">'+esc(WORDS[p].w)+'</b>'+spk(WORDS[p].w)+'</div><p style="margin-top:8px">'+esc(WORDS[p].m)+'</p><p>'+esc(WORDS[p].e)+' '+spk(WORDS[p].e)+'</p>'+arS(EX_AR[p])+'</div>':"")+'<button class="go wide" id="next" style="margin-top:16px">Practise these words (تدرّب)</button>'+sw("w","Arabic for words")+sw("s","Arabic for sentences"))}
- if(s.card!=null){const w=WORDS[s.card];return wrap(h+'<div class="row"><p class="word" style="margin:0">'+esc(w.w)+'</p>'+spk(w.w)+'</div>'+(on("w")?'<p class="ar" lang="ar" dir="rtl" style="text-align:left">'+esc(w.a)+'</p>':"")+'<p style="margin-top:8px">'+esc(w.m)+'</p><div class="box row"><span style="flex:1">'+esc(w.e)+'</span>'+spk(w.e)+(on("s")?'<div style="flex-basis:100%">'+arS(EX_AR[s.card])+'</div>':"")+'</div><button class="go wide" id="next">Next</button>'+sw("w","Arabic for words")+sw("s","Arabic for sentences"))}
+ if(s.table){const p=R.row??-1;return wrap(h+'<h2 style="margin-bottom:2px">'+(s.table[0]<240?"New words":"Academic words for STEP")+'</h2>'+ar(s.table[0]<240?"كلمات جديدة: اضغط على كل كلمة لتسمعها":"كلمات أكاديمية: اضغط على كل كلمة لتسمعها")+wordTable(s.table,p)+(p>=0?'<div class="box" style="margin-top:14px"><div class="row"><b style="font-size:20px">'+esc(WORDS[p].w)+'</b>'+spk(WORDS[p].w)+'</div><p style="margin-top:8px">'+esc(WORDS[p].m)+'</p><p>'+esc(WORDS[p].e)+' '+spk(WORDS[p].e)+'</p>'+arS(EX_AR[p])+dicts(WORDS[p].w)+'</div>':"")+'<button class="go wide" id="next" style="margin-top:16px">Practise these words (تدرّب)</button>'+sw("w","Arabic for words")+sw("s","Arabic for sentences"))}
+ if(s.card!=null){const w=WORDS[s.card];return wrap(h+'<div class="row"><p class="word" style="margin:0">'+esc(w.w)+'</p>'+spk(w.w)+useOf(s.card)+'</div>'+(on("w")?'<p class="ar" lang="ar" dir="rtl" style="text-align:left">'+esc(w.a)+'</p>':"")+'<p style="margin-top:8px">'+esc(w.m)+'</p><div class="box row"><span style="flex:1">'+esc(w.e)+'</span>'+spk(w.e)+(on("s")?'<div style="flex-basis:100%">'+arS(EX_AR[s.card])+dicts(w.w)+'</div>':"")+'</div><button class="go wide" id="next">Next</button>'+sw("w","Arabic for words")+sw("s","Arabic for sentences"))}
  if(s.rule!=null)return wrap(h+'<div class="row"><h2 style="margin:0;flex:1">'+esc(R.title)+'</h2>'+spk(R.title)+'</div>'+ar(GRAMMAR_AR[s.rule])+'<div class="box" style="margin-top:12px"><ul>'+GRAMMAR[s.rule].r.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div><button class="go wide" id="next">Practise</button>');
  if(R.text)h+=R.listen?'<div class="box"><div class="row"><button class="go" id="play">Play (متوازن)</button><button id="slow">Slow (بطيء)</button><button id="show">'+(R.open?"Hide text":"Show text")+'</button></div><p id="snd" role="status" style="margin-top:10px">Listen two times before you show the text.</p>'+(R.open?arTools()+passage():"")+'</div>':'<div class="box"><div class="row"><button id="play">Listen (متوازن)</button><button id="slow">Slow (بطيء)</button></div><p id="snd" role="status" style="margin:8px 0 0"><small>Tap any word to hear it.</small></p>'+arTools()+passage()+'</div>';
  if(s.x)return wrap(h+(s.again?'<p><small>Try this one again (حاول مرة أخرى)</small></p>':"")+exercise(s)+sheet(s));

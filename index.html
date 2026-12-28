@@ -36,7 +36,7 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
 nav button{flex:1;max-width:200px;padding:0 2px;font-size:15px;white-space:nowrap;border:0;border-radius:0;text-align:center;min-height:58px;color:var(--soft);border-top:3px solid transparent}nav [aria-current]{color:var(--ink);font-weight:600;border-color:var(--coral)}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:26px}.nums b{display:block;font-size:34px;line-height:1.1;font-weight:600}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:28px;max-width:420px}.cal i{aspect-ratio:1;border-radius:7px;background:var(--pale);font-style:normal;font-size:13px;display:grid;place-items:center}.cal .y{background:var(--coral);color:#24100a}.cal .n{outline:2px solid var(--link)}
-textarea,input[type=date]{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;font-size:17px}textarea{min-height:170px;resize:vertical}
+textarea,input[type=date],input[type=password]{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;font-size:17px}textarea{min-height:170px;resize:vertical}
 .lvl{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:12px;align-items:center;font-size:15px;margin-bottom:9px}.lvl .bar{margin:0}
 .slow{height:44px;padding:0 12px;flex:none;border-color:transparent;background:var(--pale);color:var(--link);vertical-align:middle;font:500 15px "IBM Plex Sans Arabic",sans-serif;margin-left:6px}.sheet .slow{background:transparent;color:var(--ink);border-color:var(--ink)}.row>.slow{margin-left:0}
 .sp{width:44px;height:44px;padding:0;flex:none;display:inline-grid;place-items:center;border-color:transparent;background:var(--pale);color:var(--link);vertical-align:middle}.sp svg{width:22px;height:22px}
@@ -75,6 +75,7 @@ section{margin-bottom:32px}#note{font-size:14px;color:var(--soft)}
 #lib-q{width:100%;min-height:48px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
 .sl{list-style:none;margin:8px 0 0;padding:0}.sl li{padding:12px 0;border-bottom:1px solid var(--line)}.sl .art{margin:2px 0 0!important}
 .pd span{flex:1;min-width:0}.sc{flex:none;font-style:normal;font-weight:600;font-size:18px;color:var(--link)}
+.how{padding-left:20px;margin:12px 0}.how li{margin:0 0 14px}.how input{margin-top:8px}.lk{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--link);font-weight:600}
 </style></head><body>
 <main id="app"><div class="in"><h1>STEP study steps</h1><p>Loading your plan…</p></div></main>
 <div id="pop" role="status" hidden></div>
@@ -1357,12 +1358,13 @@ const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ran
 const GAPS=[1,2,4,8,16,30],LV=["easy A2","A2","low B1","B1","strong B1","low B2","B2","B2"];
 const blank=()=>({epoch:0,tasks:{},words:{},days:{},tests:{},qs:{},wr:{},set:{},xp:{},quiz:{},exam:{v:"",t:0}});
 // ---- saved progress: every part only grows, or the later change wins, so two devices can merge.
-let S=blank(),store=null,ready=false,saving=false,dirty=false,note="";
+let S=blank(),note="";
+const firstDate=(a,b)=>{const o={...a};for(const k in b)if(!o[k]||b[k]<o[k])o[k]=b[k];return o};
 const newer=(a,b)=>{const o={...a};for(const k in b)if(!o[k]||(b[k].t||0)>(o[k].t||0))o[k]=b[k];return o};
 function merge(a,b){a={...blank(),...a};b={...blank(),...b};if(a.epoch!==b.epoch)return a.epoch>b.epoch?a:b;
  const days={...a.days};for(const k in b.days)days[k]=Math.max(days[k]||0,b.days[k]);
  const xp={...a.xp};for(const k in b.xp)xp[k]=Math.max(xp[k]||0,b.xp[k]);
- return{epoch:a.epoch,xp,quiz:newer(a.quiz,b.quiz),tasks:{...b.tasks,...a.tasks},words:newer(a.words,b.words),days,tests:{...a.tests,...b.tests},qs:newer(a.qs,b.qs),wr:newer(a.wr,b.wr),set:newer(a.set,b.set),exam:(b.exam.t||0)>(a.exam.t||0)?b.exam:a.exam}}
+ return{epoch:a.epoch,xp,quiz:newer(a.quiz,b.quiz),tasks:firstDate(a.tasks,b.tasks),words:newer(a.words,b.words),days,tests:{...b.tests,...a.tests},qs:newer(a.qs,b.qs),wr:newer(a.wr,b.wr),set:newer(a.set,b.set),exam:(b.exam.t||0)>(a.exam.t||0)?b.exam:a.exam}}
 // take in what another open window has saved, so an old window never erases newer progress
 function sync(){try{S=merge(S,JSON.parse(localStorage.getItem("step-v1")||"{}"))}catch{}}
 let saveOk=true;sync();try{navigator.storage?.persist?.()}catch{}
@@ -1370,7 +1372,7 @@ let saveOk=true;sync();try{navigator.storage?.persist?.()}catch{}
 function upgrade(){if(S.set.v2)return;const tasks={...S.tasks};for(let d=1;d<57;d++)if(tasks[d+"-q"]&&!tasks[d+"-y"])tasks[d+"-y"]=tasks[d+"-q"];S={...S,tasks,set:{...S.set,v2:{v:1,t:Date.now()}}}}
 upgrade();
 function write(){const s=JSON.stringify(S);try{localStorage.setItem("step-v1",s);saveOk=localStorage.getItem("step-v1")===s}catch{saveOk=false}}
-function save(){sync();write();dirty=true;push()}
+function save(){sync();write();if(SY.t){clearTimeout(syT);syT=setTimeout(cloud,1500)}}
 // ---- progress link: carries finished lessons, words and scores to another device (never the texts you wrote)
 const safe=(o,n=0)=>{if(typeof o==="number")return isFinite(o)?o:0;if(typeof o==="string")return/^[\w .:-]{0,40}$/.test(o)?o:"";if(typeof o==="boolean")return o;if(!o||typeof o!=="object"||n>5)return null;if(Array.isArray(o))return o.map(x=>safe(x,n+1));const c={};for(const k of Object.keys(o))if(/^[\w.-]{1,24}$/.test(k)&&k!=="__proto__")c[k]=safe(o[k],n+1);return c};
 const pipe=async(b,s)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
@@ -1386,13 +1388,34 @@ const saveBox=()=>(saveOk?"":'<section class="box" role="alert"><h3>Your progres
  +(linkErr?'<section class="box" role="alert"><p>This link is not complete. Send it again from the other device.</p>'+ar("الرابط غير مكتمل. أرسله مرة أخرى من الجهاز الآخر")+'</section>':"")
  +(incoming?'<section class="box"><h3>Progress from your other device</h3><p>Lessons finished: '+inDone()+'. It will be added to what is saved here.</p>'+ar("سيُضاف هذا التقدم إلى المحفوظ هنا، ولن يُحذف شيء")+'<button class="go wide" id="in-yes">Add it (أضِفه)</button><button id="in-no" style="margin-top:10px">Not now</button></section>':"");
 const didBox=d=>keysOf(d).includes("q")&&!isDone(d)?'<section class="box"><h3>Did you finish this lesson before?</h3>'+ar("هل أنهيت هذا الدرس من قبل ولم يُحفظ؟")+(didAsk?'<p>Lesson '+d+' will be marked as finished, without a quiz score.</p><button class="go wide" id="did-yes">Yes, I finished lesson '+d+' (نعم، أنهيته)</button><button id="did-no" style="margin-top:10px">Cancel (إلغاء)</button>':'<button id="did">Mark lesson '+d+' as finished (سجّله منتهيًا)</button>')+'</section>':"";
-const linkBox=()=>'<section class="box"><h3>Phone and computer</h3>'+ar("انقل تقدمك إلى جهازك الآخر")+'<p>Each device saves by itself. Send this link to yourself and open it on the other device.</p><button class="go" id="send-link">Send my progress (أرسل تقدمي)</button><p id="link-msg" role="status" style="margin-top:8px"></p></section>';
-async function push(){if(!ready||saving||!dirty)return;saving=true;dirty=false;
- try{await store.set(JSON.parse(JSON.stringify(S)));say("Saved to your account")}catch{dirty=true;say("Saved on this device only for now. It will try again.");setTimeout(push,15000)}
- saving=false;if(dirty&&!note.includes("try again"))push()}
+const linkBox=()=>'<section class="box" id="devices"><h3>Phone and computer</h3>'+(SY.t?ar("جهازك مرتبط: تقدمك ينتقل تلقائيًا")+'<p id="sync-now" role="status">'+syncState()+'</p><button id="sync-off">Disconnect this device (إلغاء الربط)</button>'
+ :ar("اربط الجوال والكمبيوتر تلقائيًا. كرر هذه الخطوات على كل جهاز مرة واحدة")+'<ol class="how"><li>Open GitHub and sign in.'+ar("افتح GitHub وسجّل الدخول")+'<a class="lk" target="_blank" rel="noopener noreferrer" href="https://github.com/settings/tokens/new?scopes=gist&description=STEP%20English">Make a key (أنشئ الرمز)</a></li><li>Choose 90 days in Expiration, then press Generate token.'+ar("اختر 90 يومًا في Expiration ثم اضغط الزر الأخضر Generate token")+'</li><li>Copy the key and paste it here.'+ar("انسخ الرمز والصقه هنا")+'<input id="sync-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="GitHub key" placeholder="ghp_..."></li></ol><button class="go" id="sync-on">Connect (اربط)</button><p id="sync-now" role="status" style="margin-top:8px">'+syncState()+'</p><p><small>The key opens only your gists. Never send it to anyone, not even to Claude. <span lang="ar">لا ترسل الرمز لأحد</span></small></p>')
+ +'<details style="margin-top:10px"><summary>Or send it once by link</summary><p>Send this link to yourself and open it on the other device.</p><button id="send-link">Send my progress (أرسل تقدمي)</button><p id="link-msg" role="status" style="margin-top:8px"></p></details></section>';
+// ---- automatic link between devices: one secret gist in the learner's own GitHub account.
+// The key stays in this browser. It is never part of the progress code, the report or the link.
+const FILE="step-english-progress.json",GH="https://api.github.com/gists";
+let SY={},syT=0,syBusy=false,syAgain=false,syMsg="",syAt="";try{SY=JSON.parse(localStorage.getItem("step-sync")||"{}")||{}}catch{}
+const keepSY=()=>{try{SY.t?localStorage.setItem("step-sync",JSON.stringify(SY)):localStorage.removeItem("step-sync")}catch{}};
+const canon=o=>o&&typeof o==="object"&&!Array.isArray(o)?"{"+Object.keys(o).sort().map(k=>JSON.stringify(k)+":"+canon(o[k])).join()+"}":Array.isArray(o)?"["+o.map(canon).join()+"]":JSON.stringify(o);
+const shared=()=>{const{wr,...o}=S;return safe(JSON.parse(JSON.stringify(o)))};           // the texts you write stay on the device
+async function gh(u,o={}){const r=await fetch(u,{cache:"no-store",...o,headers:{Authorization:"Bearer "+SY.t,Accept:"application/vnd.github+json",...(o.body?{"Content-Type":"application/json"}:{})}});if(!r.ok){const e=new Error("GitHub "+r.status);e.s=r.status;throw e}return r.json()}
+const pageBusy=()=>R||["INPUT","TEXTAREA"].includes(document.activeElement?.tagName);
+async function cloud(){if(!SY.t)return;if(syBusy){syAgain=true;return}syBusy=true;const had=canon(S);
+ try{let g=null;
+  if(SY.id)try{g=await gh(GH+"/"+SY.id)}catch(e){if(e.s!==404)throw e;SY.id=""}
+  if(!SY.id){const l=(await gh(GH+"?per_page=100")).filter(x=>x.files?.[FILE]).sort((a,b)=>a.created_at<b.created_at?-1:1)[0];if(l){SY.id=l.id;g=await gh(GH+"/"+l.id)}}
+  let far=null;if(g?.files?.[FILE])try{const c=safe(JSON.parse(g.files[FILE].content));if(c&&typeof c.tasks==="object"&&typeof c.words==="object")far=c}catch{}
+  if(!SY.t)return;
+  if(far){sync();const wr=S.wr;S=merge(S,{...blank(),...far,wr:{}});S.wr=wr;write()}
+  const mine=shared();if(!far||canon(mine)!==canon(far)){const b=JSON.stringify({...(g?{}:{description:"STEP English: my study progress",public:false}),files:{[FILE]:{content:JSON.stringify(mine)}}});const n=await gh(g?GH+"/"+SY.id:GH,{method:g?"PATCH":"POST",body:b});SY.id=n.id}
+  keepSY();syMsg="";syAt=new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})
+ }catch(e){if(e.s===401){SY={};keepSY();syMsg="key"}else syMsg=e.s===403||e.s===404?"no":"off"}
+ finally{syBusy=false;if(syAgain){syAgain=false;setTimeout(cloud,300)}}
+ link();const b=$("#sync-now");if(b)b.innerHTML=syncState();if(canon(S)!==had&&!pageBusy())draw()}
+const syncState=()=>SY.t?(syMsg==="off"?'No internet now. Your work is saved here and will be sent later. <span lang="ar">سيُرسل عند عودة الإنترنت</span>':syMsg==="no"?'GitHub refused this key. Disconnect, then make a new key with "gist" ticked. <span lang="ar">أنشئ رمزًا جديدًا مع تفعيل gist</span>':syAt?'✓ Connected. Last update: '+syAt+' <span lang="ar">مرتبط</span>':'Connecting... <span lang="ar">جارٍ الربط</span>'):syMsg==="key"?'This key does not work or has ended. Make a new one. <span lang="ar">الرمز غير صحيح أو انتهت مدته</span>':"";
 function say(t){note=t;const n=$("#note");if(n)n.textContent=t}
 let tts=null,ask=null;
-function link(){write();say(saveOk?"Saved on this device. Lessons finished: "+count()+". (محفوظ على هذا الجهاز)":"Not saved.");if(!saveOk&&!R)draw()}
+function link(){write();say((SY.t&&syAt&&!syMsg?"✓ Phone and computer are connected. (الجوال والكمبيوتر مرتبطان) ":"")+(saveOk?"Saved on this device. Lessons finished: "+count()+". (محفوظ على هذا الجهاز)":"Not saved."));if(!saveOk&&!R)draw()}
 // ---- plan
 const DAYS=60,wk=d=>Math.min(8,Math.ceil(d/7));
 const keysOf=d=>d===57||d===59?["e"]:d>56?["w","m"]:d%7===0?["t"]:["w","y","g","r","q"],isDone=d=>keysOf(d).every(k=>S.tasks[d+"-"+k]);
@@ -1696,6 +1719,8 @@ addEventListener("click",e=>{const tw=e.target.closest("[data-word]");if(tw)retu
  else if(D.say)speak(D.say,.9);
  else if(D.start){const k=D.start;if(k==="w5")start("w",0);else if(k==="b5")start("b",0);else if(k==="y5"){const n=[...Array(56).keys()].map(d=>d+1).filter(d=>S.tasks[d+"-y"]).map(sd);start("y",0,{s:n.length?n[Math.floor(Math.random()*n.length)]:0})}else if(k==="ns")start("s",0,{p:Math.floor(Math.random()*12)});else if(k==="nr"||k==="nl"){start("m",0);Object.assign(R,{k:"x",listen:k==="nl",title:k==="nl"?"Listening":"Reading",make:LV[lv],steps:[],i:0});draw()}else start(k,+D.day);keep()}
  else({"ty-go"(){R.go=true;keep();draw();scrollTo(0,0);$("#ty-in").focus();speak(WORDS[R.steps[R.i].ty].e)},"ty-next"(){tyNext();$("#ty-in")?.focus()},"ty-play"(){speak(WORDS[R.steps[R.i].ty].e);$("#ty-in").focus()},"ty-slow"(){speak(WORDS[R.steps[R.i].ty].e,.7);$("#ty-in").focus()},"ty-e"(){R.hideE=!(R.hideE??!!R.steps[R.i].mem);keep();tyShow();$("#ty-in").focus()},"ty-a"(){R.hideA=!R.hideA;keep();tyShow();$("#ty-in").focus()},"sim-start"(){R.begun=true;keep();draw();scrollTo(0,0)},"sim-next"(){const w=R.warn;simGo(Math.min(R.i+1,R.steps.length-1));R.warn=w;draw()},"sim-back"(){simGo(R.i-1)},"sim-end"(){simEnd()},"sim-play"(){simPlay(R.steps[R.i].tx)},"sim-see"(){R.see=R.steps[R.i].tx;keep();draw()},try:checkIt,deaf(){R.deaf=true;stop();keep();draw()},async report(){const t=report(),m=$("#report-msg");try{await navigator.clipboard.writeText(t);m.textContent="Copied. Now open Claude and paste it. (تم النسخ، الصقه في محادثة كلود)"}catch{m.innerHTML='<textarea id="report-o" readonly aria-label="Report"></textarea>';$("#report-o").value=t;$("#report-o").select()}},async"code-copy"(){const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);$("#code-msg").textContent="Copied. Now paste it in your notes."}catch{$("#code-o").value=t;$("#code-o").select();$("#code-msg").textContent="Select all the text in the box and copy it."}},
+  "sync-on"(){const k=$("#sync-key").value.trim();if(!/^(gh[a-z]_|github_pat_)\w{20,}$/.test(k)){$("#sync-now").innerHTML='This is not a complete key. Copy it again. <span lang="ar">الرمز غير مكتمل، انسخه مرة أخرى</span>';return}SY={t:k,id:""};syMsg=syAt="";keepSY();draw();$("#devices").scrollIntoView({block:"center"});cloud()},
+  "sync-off"(){SY={};syMsg=syAt="";keepSY();link();draw();$("#devices").scrollIntoView({block:"center"})},
   did(){didAsk=true;draw()},"did-no"(){didAsk=false;draw()},
   "did-yes"(){const d=shown(),y=plus(-1),n=sd(d),t=Date.now();for(const k of keysOf(d))S.tasks[d+"-"+k]=S.tasks[d+"-"+k]||y;for(let j=0;j<5;j++)for(const i of[n*5+j,240+n*5+j])S.words[i]=S.words[i]||{b:1,d:today(),t};S.days[y]=Math.max(S.days[y]||0,1);didAsk=false;save();link();draw();scrollTo(0,0)},
   "in-yes"(){S=merge(S,incoming);incoming=null;save();link();draw();scrollTo(0,0)},"in-no"(){incoming=null;draw()},
@@ -1710,7 +1735,8 @@ addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ty-in"&&R.at>=
 addEventListener("input",e=>{if(e.target.id==="lib-q"){libQ=e.target.value;$("#lib").innerHTML=libList();return}if(e.target.id==="ty-in"){const v=e.target.value.replace(/^\./,"");e.target.value=".";for(const c of v)if(R?.k==="y"&&!R.end)tyKey(c);return}if(e.target.id==="typed"&&R)R.val=e.target.value;if(e.target.id==="essay"&&R){R.txt=e.target.value;keep();if($("#chips"))$("#chips").innerHTML=chips()}});
 const route=()=>{const h=location.hash.slice(1);if(["today","plan","words","practice","progress"].includes(h)&&h!==view){view=h;if(!R)draw()}};addEventListener("hashchange",route);
 addEventListener("storage",e=>{if(e.key==="step-v1"){sync();if(!R&&document.activeElement?.tagName!=="INPUT")draw()}});addEventListener("hashchange",readLink);
-addEventListener("visibilitychange",()=>{if(!document.hidden)sync();if(!document.hidden&&!R&&document.activeElement?.tagName!=="INPUT")draw()});
+addEventListener("online",()=>cloud());setInterval(()=>{if(!document.hidden)cloud()},60000);
+addEventListener("visibilitychange",()=>{if(!document.hidden){sync();cloud()}if(!document.hidden&&!R&&document.activeElement?.tagName!=="INPUT")draw()});
 const boot=d=>{if(d?.view)view=d.view;early=d?.early||0;if(d?.R)R=d.R;route();draw();link()};
-boot({});readLink();
+boot({});readLink();cloud();
 }</script></body></html>

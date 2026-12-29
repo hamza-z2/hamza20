@@ -1384,7 +1384,10 @@ async function unpack(t){let b=Uint8Array.from(atob(t.slice(1).replace(/-/g,"+")
 let incoming=null,didAsk=false,linkErr=false;
 const inDone=()=>{let n=0;for(let d=1;d<=DAYS;d++)if(keysOf(d).every(k=>incoming.tasks[d+"-"+k]))n++;return n};
 async function readLink(){const m=location.hash.match(/^#p=([01][\w-]+)$/);if(!m)return;history.replaceState(null,"",location.pathname);try{incoming=await unpack(m[1])}catch{linkErr=true}if(!R){view="today";draw()}}
-const saveBox=()=>(saveOk?"":'<section class="box" role="alert"><h3>Your progress is not being saved</h3><p>This browser blocks saving. Open the page in Safari or Chrome, and not in a private window.</p>'+ar("المتصفح يمنع الحفظ. افتح الصفحة في سفاري أو كروم، وليس في نافذة خاصة")+'</section>')
+// Safari gives private windows no file storage, and it clears saved progress when they close
+let priv=false;
+async function checkPrivate(){try{if(navigator.vendor.startsWith("Apple")&&navigator.storage?.getDirectory)await navigator.storage.getDirectory()}catch(e){if(/transient/i.test(e?.message||"")){priv=true;if(!R)draw()}}}
+const saveBox=()=>(priv?'<section class="box" role="alert"><h3>This is a private window</h3><p>Safari deletes your progress when you close it. Open the page in a normal tab.</p>'+ar("هذه نافذة خاصة، وسيمسح سفاري تقدمك عند إغلاقها. اضغط زر النوافذ في الأسفل، واخرج من وضع «خاص»، ثم افتح الرابط من جديد")+'</section>':"")+(saveOk?"":'<section class="box" role="alert"><h3>Your progress is not being saved</h3><p>This browser blocks saving. Open the page in Safari or Chrome, and not in a private window.</p>'+ar("المتصفح يمنع الحفظ. افتح الصفحة في سفاري أو كروم، وليس في نافذة خاصة")+'</section>')
  +(linkErr?'<section class="box" role="alert"><p>This link is not complete. Send it again from the other device.</p>'+ar("الرابط غير مكتمل. أرسله مرة أخرى من الجهاز الآخر")+'</section>':"")
  +(incoming?'<section class="box"><h3>Progress from your other device</h3><p>Lessons finished: '+inDone()+'. It will be added to what is saved here.</p>'+ar("سيُضاف هذا التقدم إلى المحفوظ هنا، ولن يُحذف شيء")+'<button class="go wide" id="in-yes">Add it (أضِفه)</button><button id="in-no" style="margin-top:10px">Not now</button></section>':"");
 const didBox=d=>keysOf(d).includes("q")&&!isDone(d)?'<section class="box"><h3>Did you finish this lesson before?</h3>'+ar("هل أنهيت هذا الدرس من قبل ولم يُحفظ؟")+(didAsk?'<p>Lesson '+d+' will be marked as finished, without a quiz score.</p><button class="go wide" id="did-yes">Yes, I finished lesson '+d+' (نعم، أنهيته)</button><button id="did-no" style="margin-top:10px">Cancel (إلغاء)</button>':'<button id="did">Mark lesson '+d+' as finished (سجّله منتهيًا)</button>')+'</section>':"";
@@ -1658,7 +1661,7 @@ function libList(){const q=libQ.trim().toLowerCase(),hit=i=>!q||[WORDS[i].w,WORD
 function pageWords(){const w=learned(),known=w.filter(i=>(S.words[i]?.b||0)>=3).length;
  return'<div class="in"><h1 style="margin-bottom:2px">My words</h1>'+ar("كلماتي وجملي")+'<div class="nums" style="margin-top:18px"><div><b>'+w.length+'</b><small>of 480 words learned</small></div><div><b>'+known+'</b><small>words known well</small></div><div><b>'+sentences().length+'</b><small>sentences learned</small></div></div>'
  +'<div class="seg" role="group" aria-label="Show">'+[["w","Words","الكلمات"],["s","Sentences","الجمل"]].map(([k,t,a])=>'<button data-lib="'+k+'" aria-pressed="'+(k===libTab)+'">'+t+' <span lang="ar">'+a+'</span></button>').join("")+'</div>'
- +(w.length?'':didBox(shown()))+'<input id="lib-q" type="search" autocomplete="off" aria-label="Search" placeholder="Search (ابحث)" value="'+esc(libQ)+'"><div id="lib">'+libList()+'</div>'
+ +saveBox()+(w.length?'':didBox(shown()))+'<input id="lib-q" type="search" autocomplete="off" aria-label="Search" placeholder="Search (ابحث)" value="'+esc(libQ)+'"><div id="lib">'+libList()+'</div>'
  +(w.length?'<button class="go wide" data-start="b5" style="margin-top:22px">Practise what I learned (تدرّب)</button>':"")+'<section>'+(libTab==="w"?sw("w","Arabic for words"):sw("s","Arabic for sentences"))+'</section>'+(w.length?didBox(shown()):"")+'</div>'}
 function lessonLog(){const o=[];for(let d=DAYS;d>0;d--){const ks=keysOf(d),n=ks.filter(k=>S.tasks[d+"-"+k]).length;if(!n)continue;const all=n===ks.length,test=d%7===0||d>56,t=test?Object.values(S.tests).find(t=>d>56?t.d===d:+t.w===d/7):S.quiz[d],l=test?null:lessonOf(d);
   o.push('<div class="pd '+(all?"y":"n")+'"><b>'+(all?"✓":d)+'</b><span>Day '+d+': '+(test?(d===57?"Half mock test":d===59?"Full mock test":d>56?"Review":"STEP test"):esc(STORIES[l.n][0]))+'<small>'+(all?"Finished on "+nice(finished(d)):n+" of "+ks.length+" tasks finished")+(l&&gotW(d)?". 10 words, 10 sentences":"")+'</small></span>'+(t&&t.n?'<em class="sc">'+Math.round(t.ok/t.n*100)+'%</em>':"")+'</div>')}
@@ -1738,5 +1741,5 @@ addEventListener("storage",e=>{if(e.key==="step-v1"){sync();if(!R&&document.acti
 addEventListener("online",()=>cloud());setInterval(()=>{if(!document.hidden)cloud()},60000);
 addEventListener("visibilitychange",()=>{if(!document.hidden){sync();cloud()}if(!document.hidden&&!R&&document.activeElement?.tagName!=="INPUT")draw()});
 const boot=d=>{if(d?.view)view=d.view;early=d?.early||0;if(d?.R)R=d.R;route();draw();link()};
-boot({});readLink();cloud();
+boot({});readLink();cloud();checkPrivate();
 }</script></body></html>

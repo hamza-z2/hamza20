@@ -1741,5 +1741,8 @@ addEventListener("storage",e=>{if(e.key==="step-v1"){sync();if(!R&&document.acti
 addEventListener("online",()=>cloud());setInterval(()=>{if(!document.hidden)cloud()},60000);
 addEventListener("visibilitychange",()=>{if(!document.hidden){sync();cloud()}if(!document.hidden&&!R&&document.activeElement?.tagName!=="INPUT")draw()});
 const boot=d=>{if(d?.view)view=d.view;early=d?.early||0;if(d?.R)R=d.R;route();draw();link()};
+// Lessons known to be finished: [day, date]. They count on every device, even in a new or private window.
+const KNOWN=[[1,"2026-12-27"]];
+if(!S.epoch){for(const[d,day]of KNOWN){const l=lessonOf(d);for(const k of keysOf(d))if(!S.tasks[d+"-"+k])S.tasks[d+"-"+k]=day;for(const i of[...l.core,...l.story])if(!S.words[i])S.words[i]={b:1,d:plus(1,day),t:1};S.days[day]=S.days[day]||1}write()}
 boot({});readLink();cloud();checkPrivate();
 }</script></body></html>

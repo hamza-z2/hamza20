@@ -76,6 +76,7 @@ section{margin-bottom:32px}#note{font-size:14px;color:var(--soft)}
 .sl{list-style:none;margin:8px 0 0;padding:0}.sl li{padding:12px 0;border-bottom:1px solid var(--line)}.sl .art{margin:2px 0 0!important}
 .pd span{flex:1;min-width:0}.sc{flex:none;font-style:normal;font-weight:600;font-size:18px;color:var(--link)}
 .how{padding-left:20px;margin:12px 0}.how li{margin:0 0 14px}.how input{margin-top:8px}.lk{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--link);font-weight:600}
+.login{padding-top:48px;max-width:460px}.login label{display:block;font-weight:600;margin:18px 0 6px}.login input{width:100%;min-height:52px;padding:0 14px;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px}.login .go{margin-top:22px}.wide2{width:100%;text-align:center;margin-top:10px}
 </style></head><body>
 <main id="app"><div class="in"><h1>STEP study steps</h1><p>Loading your plan…</p></div></main>
 <div id="pop" role="status" hidden></div>
@@ -1391,7 +1392,7 @@ const saveBox=()=>(priv?'<section class="box" role="alert"><h3>This is a private
  +(linkErr?'<section class="box" role="alert"><p>This link is not complete. Send it again from the other device.</p>'+ar("الرابط غير مكتمل. أرسله مرة أخرى من الجهاز الآخر")+'</section>':"")
  +(incoming?'<section class="box"><h3>Progress from your other device</h3><p>Lessons finished: '+inDone()+'. It will be added to what is saved here.</p>'+ar("سيُضاف هذا التقدم إلى المحفوظ هنا، ولن يُحذف شيء")+'<button class="go wide" id="in-yes">Add it (أضِفه)</button><button id="in-no" style="margin-top:10px">Not now</button></section>':"");
 const didBox=d=>keysOf(d).includes("q")&&!isDone(d)?'<section class="box"><h3>Did you finish this lesson before?</h3>'+ar("هل أنهيت هذا الدرس من قبل ولم يُحفظ؟")+(didAsk?'<p>Lesson '+d+' will be marked as finished, without a quiz score.</p><button class="go wide" id="did-yes">Yes, I finished lesson '+d+' (نعم، أنهيته)</button><button id="did-no" style="margin-top:10px">Cancel (إلغاء)</button>':'<button id="did">Mark lesson '+d+' as finished (سجّله منتهيًا)</button>')+'</section>':"";
-const linkBox=()=>'<section class="box" id="devices"><h3>Phone and computer</h3>'+(SY.t?ar("جهازك مرتبط: تقدمك ينتقل تلقائيًا")+'<p id="sync-now" role="status">'+syncState()+'</p><button id="sync-off">Disconnect this device (إلغاء الربط)</button>'
+const linkBox=()=>FB.key?acctBox():'<section class="box" id="devices"><h3>Phone and computer</h3>'+(SY.t?ar("جهازك مرتبط: تقدمك ينتقل تلقائيًا")+'<p id="sync-now" role="status">'+syncState()+'</p><button id="sync-off">Disconnect this device (إلغاء الربط)</button>'
  :ar("اربط الجوال والكمبيوتر تلقائيًا. كرر هذه الخطوات على كل جهاز مرة واحدة")+'<ol class="how"><li>Open GitHub and sign in.'+ar("افتح GitHub وسجّل الدخول")+'<a class="lk" target="_blank" rel="noopener noreferrer" href="https://github.com/settings/tokens/new?scopes=gist&description=STEP%20English">Make a key (أنشئ الرمز)</a></li><li>Choose 90 days in Expiration, then press Generate token.'+ar("اختر 90 يومًا في Expiration ثم اضغط الزر الأخضر Generate token")+'</li><li>Copy the key and paste it here.'+ar("انسخ الرمز والصقه هنا")+'<input id="sync-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="GitHub key" placeholder="ghp_..."></li></ol><button class="go" id="sync-on">Connect (اربط)</button><p id="sync-now" role="status" style="margin-top:8px">'+syncState()+'</p><p><small>The key opens only your gists. Never send it to anyone, not even to Claude. <span lang="ar">لا ترسل الرمز لأحد</span></small></p>')
  +'<details style="margin-top:10px"><summary>Or send it once by link</summary><p>Send this link to yourself and open it on the other device.</p><button id="send-link">Send my progress (أرسل تقدمي)</button><p id="link-msg" role="status" style="margin-top:8px"></p></details></section>';
 // ---- automatic link between devices: one secret gist in the learner's own GitHub account.
@@ -1404,21 +1405,49 @@ const shared=()=>{const{wr,...o}=S;return safe(JSON.parse(JSON.stringify(o)))}; 
 async function gh(u,o={}){const r=await fetch(u,{cache:"no-store",...o,headers:{Authorization:"Bearer "+SY.t,Accept:"application/vnd.github+json",...(o.body?{"Content-Type":"application/json"}:{})}});if(!r.ok){const e=new Error("GitHub "+r.status);e.s=r.status;throw e}return r.json()}
 const pageBusy=()=>R||["INPUT","TEXTAREA"].includes(document.activeElement?.tagName);
 async function cloud(){if(!SY.t)return;if(syBusy){syAgain=true;return}syBusy=true;const had=canon(S);
- try{let g=null;
+ try{if(SY.fb)await acctSync();else{let g=null;
   if(SY.id)try{g=await gh(GH+"/"+SY.id)}catch(e){if(e.s!==404)throw e;SY.id=""}
   if(!SY.id){const l=(await gh(GH+"?per_page=100")).filter(x=>x.files?.[FILE]).sort((a,b)=>a.created_at<b.created_at?-1:1)[0];if(l){SY.id=l.id;g=await gh(GH+"/"+l.id)}}
   let far=null;if(g?.files?.[FILE])try{const c=safe(JSON.parse(g.files[FILE].content));if(c&&typeof c.tasks==="object"&&typeof c.words==="object")far=c}catch{}
   if(!SY.t)return;
   if(far){sync();const wr=S.wr;S=merge(S,{...blank(),...far,wr:{}});S.wr=wr;write()}
   const mine=shared();if(!far||canon(mine)!==canon(far)){const b=JSON.stringify({...(g?{}:{description:"STEP English: my study progress",public:false}),files:{[FILE]:{content:JSON.stringify(mine)}}});const n=await gh(g?GH+"/"+SY.id:GH,{method:g?"PATCH":"POST",body:b});SY.id=n.id}
-  keepSY();syMsg="";syAt=new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})
- }catch(e){if(e.s===401){SY={};keepSY();syMsg="key"}else syMsg=e.s===403||e.s===404?"no":"off"}
+  }keepSY();syMsg="";syAt=new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})
+ }catch(e){if(SY.fb&&e.s===401){SY={};keepSY();syMsg="out"}else if(e.s===401){SY={};keepSY();syMsg="key"}else syMsg=e.s===403||e.s===404?"no":"off"}
  finally{syBusy=false;if(syAgain){syAgain=false;setTimeout(cloud,300)}}
- link();const b=$("#sync-now");if(b)b.innerHTML=syncState();if(canon(S)!==had&&!pageBusy())draw()}
-const syncState=()=>SY.t?(syMsg==="off"?'No internet now. Your work is saved here and will be sent later. <span lang="ar">سيُرسل عند عودة الإنترنت</span>':syMsg==="no"?'GitHub refused this key. Disconnect, then make a new key with "gist" ticked. <span lang="ar">أنشئ رمزًا جديدًا مع تفعيل gist</span>':syAt?'✓ Connected. Last update: '+syAt+' <span lang="ar">مرتبط</span>':'Connecting... <span lang="ar">جارٍ الربط</span>'):syMsg==="key"?'This key does not work or has ended. Make a new one. <span lang="ar">الرمز غير صحيح أو انتهت مدته</span>':"";
+ link();const b=$("#sync-now");if(b)b.innerHTML=syncState();if((canon(S)!==had||gate())&&!pageBusy())draw()}
+const syncState=()=>SY.t?(syMsg==="off"?'No internet now. Your work is saved here and will be sent later. <span lang="ar">سيُرسل عند عودة الإنترنت</span>':syMsg==="no"&&SY.fb?'The account service refused. Try again later. <span lang="ar">تعذّر الحفظ في الحساب، حاول لاحقًا</span>':syMsg==="no"?'GitHub refused this key. Disconnect, then make a new key with "gist" ticked. <span lang="ar">أنشئ رمزًا جديدًا مع تفعيل gist</span>':syAt?'✓ Connected. Last update: '+syAt+' <span lang="ar">مرتبط</span>':'Connecting... <span lang="ar">جارٍ الربط</span>'):syMsg==="key"?'This key does not work or has ended. Make a new one. <span lang="ar">الرمز غير صحيح أو انتهت مدته</span>':"";
+// ---- account: a name and a password. The project key below is public by design; the database rules let each account open only its own progress.
+const FB={key:"",project:""};
+let idT="",idEnd=0,guest=false,logErr="",logBusy=false;try{guest=localStorage.getItem("step-guest")==="1"}catch{}
+const mailOf=async n=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(n.normalize("NFKC").trim().toLowerCase().replace(/\s+/g," ")));return"u"+[...new Uint8Array(b)].slice(0,20).map(x=>x.toString(16).padStart(2,"0")).join("")+"@example.com"};
+async function call(u,o){const r=await fetch(u,{cache:"no-store",...o});if(r.ok)return r.json();let m="";try{m=(await r.json()).error;m=m?.message||m?.status||""}catch{}const e=new Error(m||"HTTP "+r.status);e.s=r.status;throw e}
+async function token(){if(idT&&Date.now()<idEnd)return idT;try{const j=await call("https://securetoken.googleapis.com/v1/token?key="+FB.key,{method:"POST",body:new URLSearchParams({grant_type:"refresh_token",refresh_token:SY.t})});idT=j.id_token;idEnd=Date.now()+3e6;if(j.refresh_token&&j.refresh_token!==SY.t){SY.t=j.refresh_token;keepSY()}return idT}catch(e){if(/TOKEN|USER/.test(e.message))e.s=401;throw e}}
+const newerOpen=(a,b)=>{const o={...a};for(const k in b)if(b[k]&&typeof b[k]==="object"&&!(!a[k]&&S.tasks[k])&&(!o[k]||(b[k].ts||0)>(o[k].ts||0)))o[k]=b[k];return o};
+async function acctSync(n=0){const url="https://firestore.googleapis.com/v1/projects/"+FB.project+"/databases/(default)/documents/progress/"+SY.uid,H={Authorization:"Bearer "+await token()};let doc=null,far=null;
+ try{doc=await call(url,{headers:H})}catch(e){if(e.s!==404)throw e}
+ try{far=JSON.parse(doc?.fields?.data?.stringValue||"null")}catch{}
+ if(!SY.fb)return;
+ if(far?.S&&typeof far.S.tasks==="object"){sync();const mine=S.epoch;S=merge(S,far.S);const fe=far.S.epoch||0,fo=far.open||{};if(fe>=mine){const cur=R&&R.d&&!R.free?R.d+"-"+R.k:"",keepCur=P0[cur];P0=fe>mine?{...fo}:newerOpen(P0,fo);if(cur){if(keepCur)P0[cur]=keepCur;else delete P0[cur]}try{localStorage.setItem("step-open",JSON.stringify(P0))}catch{}}write()}
+ const now={S:JSON.parse(JSON.stringify(S)),open:JSON.parse(JSON.stringify(P0))};if(far&&canon(far)===canon(now))return;
+ try{await call(url+(doc?"?currentDocument.updateTime="+encodeURIComponent(doc.updateTime):"?currentDocument.exists=false"),{method:"PATCH",headers:{...H,"Content-Type":"application/json"},body:JSON.stringify({fields:{data:{stringValue:JSON.stringify(now)}}})})}
+ catch(e){if(n<3&&(e.s===409||e.s===400&&/precondition|version|base/i.test(e.message)))return acctSync(n+1);throw e}}
+const LOGERR={EMAIL_EXISTS:["This name is already used. Enter, or choose another name.","هذا الاسم مستخدم. ادخل به أو اختر اسمًا آخر"],INVALID_LOGIN_CREDENTIALS:["The name or the password is not correct.","الاسم أو كلمة المرور غير صحيحة"],EMAIL_NOT_FOUND:["There is no account with this name.","لا يوجد حساب بهذا الاسم"],INVALID_PASSWORD:["The password is not correct.","كلمة المرور غير صحيحة"],TOO_MANY_ATTEMPTS_TRY_LATER:["Too many tries. Wait a few minutes.","محاولات كثيرة. انتظر بضع دقائق"],SHORT:["Write a name, and a password of 8 characters or more.","اكتب الاسم، وكلمة مرور من 8 خانات أو أكثر"],NET:["It did not connect. Check your internet and try again.","لم يتم الاتصال. تحقق من الإنترنت وحاول مرة أخرى"],OUT:["Please enter again. Your progress is safe.","ادخل مرة أخرى. تقدمك محفوظ"]};
+const gate=()=>FB.key&&!SY.fb&&!guest&&!R;
+let logName="";
+const pageLogin=()=>'<div class="in login"><h1>STEP English</h1>'+ar("ادخل لتجد تقدمك على أي جهاز")+(syMsg==="out"&&!logErr?errBox("OUT"):"")+(logErr?errBox(logErr):"")
+ +'<form id="login"><label for="lg-n">Name <span lang="ar">الاسم</span></label><input id="lg-n" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="40" value="'+esc(logName)+'"><label for="lg-p">Password <span lang="ar">كلمة المرور</span></label><input id="lg-p" name="password" type="password" autocomplete="current-password" maxlength="100"><button class="go wide" type="submit" data-new="" '+(logBusy?"disabled":"")+'>'+(logBusy?"Please wait...":"Enter (دخول)")+'</button><button type="submit" data-new="1" class="wide2" '+(logBusy?"disabled":"")+'>Create a new account (حساب جديد)</button></form><p><small>Keep your password in a safe place. It cannot be recovered. <span lang="ar">احفظ كلمة المرور، فلا يمكن استرجاعها إذا نسيتها</span></small></p><button id="as-guest">Continue without an account <span lang="ar">(من دون حساب)</span></button></div>';
+const errBox=k=>{const[a,b]=LOGERR[k]||LOGERR.NET;return'<div class="box" role="alert"><p>'+a+'</p>'+ar(b)+'</div>'};
+async function enter(name,pass,fresh){logName=name;if(!name.trim()||pass.length<8){logErr="SHORT";return draw()}logBusy=true;logErr="";draw();
+ try{const j=await call("https://identitytoolkit.googleapis.com/v1/accounts:"+(fresh?"signUp":"signInWithPassword")+"?key="+FB.key,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:await mailOf(name),password:pass,returnSecureToken:true})});
+  SY={fb:true,t:j.refreshToken,uid:j.localId,name:name.trim()};idT=j.idToken;idEnd=Date.now()+3e6;syMsg=syAt="";keepSY();logBusy=false;await cloud();view="today";draw();scrollTo(0,0)}
+ catch(e){logBusy=false;logErr=Object.keys(LOGERR).find(k=>e.message.startsWith(k))||"NET";draw()}}
+async function leave(){const m=$("#sync-now");m.textContent="Saving...";while(syBusy)await new Promise(r=>setTimeout(r,100));await cloud();if(syMsg){m.innerHTML='It is not saved in your account yet, so you are still signed in. Try again with internet. <span lang="ar">لم يُحفظ بعد. اتصل بالإنترنت ثم حاول مرة أخرى</span>';return}
+ clearTimeout(syT);R=null;for(const k of["step-v1","step-open","step-sync"])localStorage.removeItem(k);location.reload()}
+const acctBox=()=>'<section class="box" id="devices"><h3>Your account</h3>'+(SY.fb?'<p>Signed in as <b>'+esc(SY.name)+'</b></p><p id="sync-now" role="status">'+syncState()+'</p><button id="sign-out">Sign out (خروج)</button>':ar("ادخل بحسابك لتجد تقدمك على كل جهاز")+'<button class="go" id="to-login">Enter or make an account (دخول)</button>')+'</section>';
 function say(t){note=t;const n=$("#note");if(n)n.textContent=t}
 let tts=null,ask=null;
-function link(){write();say((SY.t&&syAt&&!syMsg?"✓ Phone and computer are connected. (الجوال والكمبيوتر مرتبطان) ":"")+(saveOk?"Saved on this device. Lessons finished: "+count()+". (محفوظ على هذا الجهاز)":"Not saved."));if(!saveOk&&!R)draw()}
+function link(){write();say((SY.fb&&syAt&&!syMsg?"✓ Saved in your account. (محفوظ في حسابك) ":SY.t&&syAt&&!syMsg?"✓ Phone and computer are connected. (الجوال والكمبيوتر مرتبطان) ":"")+(saveOk?"Saved on this device. Lessons finished: "+count()+". (محفوظ على هذا الجهاز)":"Not saved."));if(!saveOk&&!R)draw()}
 // ---- plan
 const DAYS=60,wk=d=>Math.min(8,Math.ceil(d/7));
 const keysOf=d=>d===57||d===59?["e"]:d>56?["w","m"]:d%7===0?["t"]:["w","y","g","r","q"],isDone=d=>keysOf(d).every(k=>S.tasks[d+"-"+k]);
@@ -1515,7 +1544,7 @@ const pq=(list)=>list.map((s,i)=>{const p=s.split("|");return mc("",p[0],p.slice
 const grammarSet=t=>[...[0,1,2].map(j=>gq(t,"g",j)),...[0,1,2].map(j=>gq(t,"e",j))];
 let P0={};try{P0=JSON.parse(localStorage.getItem("step-open")||"{}")}catch{}
 const half=(d,k)=>P0[d+"-"+k];
-function hold(){if(!R||!R.d||R.free)return;const id=R.d+"-"+R.k;if(R.end)delete P0[id];else if(R.i||R.at||R.pick!=null||R.txt||R.begun||R.go)P0[id]={...R,busy:false,tb:false};try{const o=JSON.parse(localStorage.getItem("step-open")||"{}");if(P0[id])o[id]=P0[id];else delete o[id];P0=o;localStorage.setItem("step-open",JSON.stringify(P0))}catch{}}
+function hold(){if(!R||!R.d||R.free)return;const id=R.d+"-"+R.k;if(R.end)delete P0[id];else if(R.i||R.at||R.pick!=null||R.txt||R.begun||R.go)P0[id]={...R,busy:false,tb:false,ts:Date.now()};try{const o=JSON.parse(localStorage.getItem("step-open")||"{}");if(P0[id])o[id]=P0[id];else delete o[id];P0=o;localStorage.setItem("step-open",JSON.stringify(P0))}catch{}}
 function start(k,d,x={}){stop();pop();if(d&&!x.again&&half(d,k)){R=half(d,k);draw();scrollTo(0,0);return}
  const week=wk(d||1),n=d?sd(d):0;let r={k,d,i:0,ok:0,n:0,pick:null,steps:[],title:"",...x};
  if(k==="w"){const fin=d>56,nw=d&&!fin?[0,1,2,3,4].map(j=>n*5+j):[],weak=fin?Object.keys(S.words).filter(i=>WORDS[i]).sort((a,b)=>S.words[a].b-S.words[b].b):[],old=(fin?(weak.length?weak:[0,1,2,3,4]):due().filter(i=>!nw.includes(+i))).slice(0,fin?20:d?8:12);r.title="Words";
@@ -1551,7 +1580,7 @@ function pair(side,i){const s=R.steps[R.i],M=R.M??={done:[],miss:0};if(R.pick!=n
  else{M.miss++;M.bad=[M.sel,[side,i]];M.sel=null;beep(false)}
  keep();draw()}
 function next(){stop();pop();Object.assign(R,{row:null,pick:null,good:null,msg:"",put:[],val:"",M:null,deaf:false});R.i++;if(R.i>=R.steps.length&&!R.end){R.end=true;finish()}keep();draw();scrollTo(0,0);const q=R.steps[R.i];if(!R.end&&q?.x==="ear")speak(WORDS[q.word].e,.9);if(!R.end&&q?.x==="type")$("#typed")?.focus()}
-function keep(){hold();}
+function keep(){hold();if(SY.fb&&R?.d&&!R.free){clearTimeout(syT);syT=setTimeout(cloud,5000)}}
 // ---- sound
 let tok=0;
 function stop(){tok++;try{player.pause();tts?.stop();speechSynthesis.cancel()}catch{}}
@@ -1703,8 +1732,8 @@ function pageRun(){const s=R.steps[R.i],back='<div class="row" style="justify-co
  h+='<div class="opts">'+s.o.map((o,i)=>'<button data-a="'+i+'" '+(R.pick!=null?'disabled class="'+(i===s.a?"r":i===R.pick?"w":"")+'"':"")+'>'+esc(o)+'</button>').join("")+'</div>';
  h+=sheet(s);
  return wrap(h)}
-function draw(){$("#app").innerHTML=R?pageRun():view==="practice"?pagePractice():view==="progress"?pageProgress():view==="plan"?pagePlan():view==="words"?pageWords():pageToday();
- document.body.classList.toggle("ink",R?.k==="y"&&R.go&&!R.end);if($("#ty-line"))tyShow();$("#nav").style.display=R?"none":"";$("#nav").innerHTML=[["today","Today"],["plan","Plan"],["words","My words"],["practice","Practice"],["progress","Progress"]].map(([k,t])=>'<button data-view="'+k+'" '+(k===view?'aria-current="page"':"")+'>'+t+'</button>').join("")}
+function draw(){$("#app").innerHTML=R?pageRun():gate()?pageLogin():view==="practice"?pagePractice():view==="progress"?pageProgress():view==="plan"?pagePlan():view==="words"?pageWords():pageToday();
+ document.body.classList.toggle("ink",R?.k==="y"&&R.go&&!R.end);if($("#ty-line"))tyShow();$("#nav").style.display=R||gate()?"none":"";$("#nav").innerHTML=[["today","Today"],["plan","Plan"],["words","My words"],["practice","Practice"],["progress","Progress"]].map(([k,t])=>'<button data-view="'+k+'" '+(k===view?'aria-current="page"':"")+'>'+t+'</button>').join("")}
 function close(){stop();pop();keep();R=null;keep();draw();scrollTo(0,0)}
 addEventListener("click",e=>{const tw=e.target.closest("[data-word]");if(tw)return tapWord(tw);const b=e.target.closest("button");if(!b||b.disabled)return;const D=b.dataset,lv=Math.min(7,Math.ceil(Math.min(nextDay(),56)/7)-1);
  if(D.set){S.set={...S.set,[D.set]:{v:on(D.set)?0:1,t:Date.now()}};save();pop();return draw()}
@@ -1723,6 +1752,7 @@ addEventListener("click",e=>{const tw=e.target.closest("[data-word]");if(tw)retu
  else if(D.start){const k=D.start;if(k==="w5")start("w",0);else if(k==="b5")start("b",0);else if(k==="y5"){const n=[...Array(56).keys()].map(d=>d+1).filter(d=>S.tasks[d+"-y"]).map(sd);start("y",0,{s:n.length?n[Math.floor(Math.random()*n.length)]:0})}else if(k==="ns")start("s",0,{p:Math.floor(Math.random()*12)});else if(k==="nr"||k==="nl"){start("m",0);Object.assign(R,{k:"x",listen:k==="nl",title:k==="nl"?"Listening":"Reading",make:LV[lv],steps:[],i:0});draw()}else start(k,+D.day);keep()}
  else({"ty-go"(){R.go=true;keep();draw();scrollTo(0,0);$("#ty-in").focus();speak(WORDS[R.steps[R.i].ty].e)},"ty-next"(){tyNext();$("#ty-in")?.focus()},"ty-play"(){speak(WORDS[R.steps[R.i].ty].e);$("#ty-in").focus()},"ty-slow"(){speak(WORDS[R.steps[R.i].ty].e,.7);$("#ty-in").focus()},"ty-e"(){R.hideE=!(R.hideE??!!R.steps[R.i].mem);keep();tyShow();$("#ty-in").focus()},"ty-a"(){R.hideA=!R.hideA;keep();tyShow();$("#ty-in").focus()},"sim-start"(){R.begun=true;keep();draw();scrollTo(0,0)},"sim-next"(){const w=R.warn;simGo(Math.min(R.i+1,R.steps.length-1));R.warn=w;draw()},"sim-back"(){simGo(R.i-1)},"sim-end"(){simEnd()},"sim-play"(){simPlay(R.steps[R.i].tx)},"sim-see"(){R.see=R.steps[R.i].tx;keep();draw()},try:checkIt,deaf(){R.deaf=true;stop();keep();draw()},async report(){const t=report(),m=$("#report-msg");try{await navigator.clipboard.writeText(t);m.textContent="Copied. Now open Claude and paste it. (تم النسخ، الصقه في محادثة كلود)"}catch{m.innerHTML='<textarea id="report-o" readonly aria-label="Report"></textarea>';$("#report-o").value=t;$("#report-o").select()}},async"code-copy"(){const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);$("#code-msg").textContent="Copied. Now paste it in your notes."}catch{$("#code-o").value=t;$("#code-o").select();$("#code-msg").textContent="Select all the text in the box and copy it."}},
   "sync-on"(){const k=$("#sync-key").value.trim();if(!/^(gh[a-z]_|github_pat_)\w{20,}$/.test(k)){$("#sync-now").innerHTML='This is not a complete key. Copy it again. <span lang="ar">الرمز غير مكتمل، انسخه مرة أخرى</span>';return}SY={t:k,id:""};syMsg=syAt="";keepSY();draw();$("#devices").scrollIntoView({block:"center"});cloud()},
+  "sign-out"(){leave()},"to-login"(){guest=false;try{localStorage.removeItem("step-guest")}catch{}draw();scrollTo(0,0)},"as-guest"(){guest=true;syMsg="";try{localStorage.setItem("step-guest","1")}catch{}draw();scrollTo(0,0)},
   "sync-off"(){SY={};syMsg=syAt="";keepSY();link();draw();$("#devices").scrollIntoView({block:"center"})},
   did(){didAsk=true;draw()},"did-no"(){didAsk=false;draw()},
   "did-yes"(){const d=shown(),y=plus(-1),n=sd(d),t=Date.now();for(const k of keysOf(d))S.tasks[d+"-"+k]=S.tasks[d+"-"+k]||y;for(let j=0;j<5;j++)for(const i of[n*5+j,240+n*5+j])S.words[i]=S.words[i]||{b:1,d:today(),t};S.days[y]=Math.max(S.days[y]||0,1);didAsk=false;save();link();draw();scrollTo(0,0)},
@@ -1738,6 +1768,7 @@ addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ty-in"&&R.at>=
 addEventListener("input",e=>{if(e.target.id==="lib-q"){libQ=e.target.value;$("#lib").innerHTML=libList();return}if(e.target.id==="ty-in"){const v=e.target.value.replace(/^\./,"");e.target.value=".";for(const c of v)if(R?.k==="y"&&!R.end)tyKey(c);return}if(e.target.id==="typed"&&R)R.val=e.target.value;if(e.target.id==="essay"&&R){R.txt=e.target.value;keep();if($("#chips"))$("#chips").innerHTML=chips()}});
 const route=()=>{const h=location.hash.slice(1);if(["today","plan","words","practice","progress"].includes(h)&&h!==view){view=h;if(!R)draw()}};addEventListener("hashchange",route);
 addEventListener("storage",e=>{if(e.key==="step-v1"){sync();if(!R&&document.activeElement?.tagName!=="INPUT")draw()}});addEventListener("hashchange",readLink);
+addEventListener("submit",e=>{if(e.target.id==="login"){e.preventDefault();if(!logBusy)enter($("#lg-n").value,$("#lg-p").value,!!e.submitter?.dataset.new)}});
 addEventListener("online",()=>cloud());setInterval(()=>{if(!document.hidden)cloud()},60000);
 addEventListener("visibilitychange",()=>{if(!document.hidden){sync();cloud()}if(!document.hidden&&!R&&document.activeElement?.tagName!=="INPUT")draw()});
 const boot=d=>{if(d?.view)view=d.view;early=d?.early||0;if(d?.R)R=d.R;route();draw();link()};
